@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, skillGroups } from '../data/site';
+import { projects, posts } from '../data/content';
+---
+<Base>
+  <section class="hero">
+    <div class="eyebrow">{site.tagline}</div>
+    <h1>马晨彤 <span class="grad">/ Chac</span></h1>
+    <p class="lead">{site.intro}</p>
+    <div class="meta">
+      <span class="pill">{site.school} · {site.major}</span>
+      <span class="pill">{site.grade}</span>
+      <span class="pill">{site.direction}</span>
+      <span class="pill">{site.cities}</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="/projects/">看我的项目</a>
+      <a class="btn" href={site.github}>GitHub · chaccine</a>
+      <a class="btn" href={`mailto:${site.email}`}>邮件联系</a>
+    </div>
+  </section>
+
+  <h2>精选项目<span class="en">PROJECTS</span></h2>
+  <div class="grid">
+    {projects.slice(0, 3).map((p) => (
+      <a class="card" href={`/projects/${p.slug}/`} style="color:inherit">
+        <span class="status">{p.status}</span>
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        <div class="tags">{p.tags?.map((t) => <span class="tag">{t}</span>)}</div>
+      </a>
+    ))}
+  </div>
+  <p><a href="/projects/">全部项目 →</a></p>
+
+  <h2>技能<span class="en">SKILLS</span></h2>
+  <div class="skill-grid">
+    {skillGroups.map((g) => (
+      <div class="card">
+        <h3>{g.title}</h3>
+        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+
+  <h2>最新博客<span class="en">BLOG</span></h2>
+  <div class="grid">
+    {posts.slice(0, 3).map((post) => (
+      <a class="card" href={`/blog/${post.slug}/`} style="color:inherit">
+        <div class="date">{post.date}</div>
+        <h3>{post.title}</h3>
+        <p>{post.summary}</p>
+      </a>
+    ))}
+  </div>
+</Base>

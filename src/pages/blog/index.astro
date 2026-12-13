@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/content';
+---
+<Base title="博客 — 马晨彤 / Chac">
+  <div class="eyebrow">Blog</div>
+  <h1>博客</h1>
+  <p class="lead">学习笔记、项目记录和踩坑复盘。</p>
+  <div class="grid" style="margin-top:32px">
+    {posts.map((post) => (
+      <a class="card" href={`/blog/${post.slug}/`} style="color:inherit">
+        <div class="date">{post.date}</div>
+        <h3>{post.title}</h3>
+        <p>{post.summary}</p>
+        <div class="tags">{post.tags?.map((t) => <span class="tag">{t}</span>)}</div>
+      </a>
+    ))}
+  </div>
+</Base>

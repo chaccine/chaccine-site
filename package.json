@@ -1,0 +1,1 @@
+{"dependencies":{"astro":"^7.5.1"},"name":"chaccine-site","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}

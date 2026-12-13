@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/content';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = post;
+---
+<Base title={`${post.title} — 马晨彤 / Chac`} description={post.summary}>
+  <p><a href="/blog/">← 全部文章</a></p>
+  <div class="date">{post.date}</div>
+  <h1>{post.title}</h1>
+  <p class="lead">{post.summary}</p>
+  <article class="prose" style="margin-top:28px">
+    <Content />
+  </article>
+</Base>

@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+const { title = site.title, description = site.intro } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: '首页' },
+  { href: '/projects/', label: '项目' },
+  { href: '/blog/', label: '博客' },
+  { href: '/about/', label: '关于' },
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="logo" href="/">chaccine<span>.dev</span></a>
+        <nav class="links">
+          {links.map((l) => (
+            <a href={l.href} class={path === l.href || (l.href !== '/' && path.startsWith(l.href)) ? 'active' : ''}>{l.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        © {new Date().getFullYear()} 马晨彤 / Chac · Built with Astro ·
+        <a href={site.github}>GitHub</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </footer>
+  </body>
+</html>

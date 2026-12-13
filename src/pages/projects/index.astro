@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/content';
+---
+<Base title="项目 — 马晨彤 / Chac">
+  <div class="eyebrow">Projects</div>
+  <h1>项目</h1>
+  <p class="lead">硬件、自动化、AI 流水线和个人作品。状态如实标注：进行中的就是进行中。</p>
+  <div class="grid" style="margin-top:32px">
+    {projects.map((p) => (
+      <a class="card" href={`/projects/${p.slug}/`} style="color:inherit">
+        <span class="status">{p.status}</span>
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        <div class="tags">{p.tags?.map((t) => <span class="tag">{t}</span>)}</div>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, skillGroups, honors, campus } from '../data/site';
+---
+<Base title="关于 — 马晨彤 / Chac">
+  <div class="eyebrow">About</div>
+  <h1>关于我</h1>
+  <p class="lead">{site.intro}</p>
+  <div class="meta">
+    <span class="pill">{site.school} · {site.major}</span>
+    <span class="pill">{site.grade}</span>
+    <span class="pill">{site.cities}</span>
+  </div>
+
+  <h2>技能<span class="en">SKILLS</span></h2>
+  <div class="skill-grid">
+    {skillGroups.map((g) => (
+      <div class="card">
+        <h3>{g.title}</h3>
+        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+
+  <h2>荣誉与证书<span class="en">HONORS</span></h2>
+  <div class="card"><ul class="plain">{honors.map((h) => <li>{h}</li>)}</ul></div>
+
+  <h2>校园经历<span class="en">CAMPUS</span></h2>
+  <div class="card"><ul class="plain">{campus.map((c) => <li>{c}</li>)}</ul></div>
+
+  <h2>联系方式<span class="en">CONTACT</span></h2>
+  <div class="card">
+    <p>GitHub：<a href={site.github}>github.com/chaccine</a></p>
+    <p>邮箱：<a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </div>
+</Base>
