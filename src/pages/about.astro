@@ -27,14 +27,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
           如果你对我的项目感兴趣，或者有实习与合作的机会，欢迎通过邮箱或 GitHub 联系我。
         </p>
       </div>
-      <ul class="fact-list rise d4">
+      <div class="about-side rise d4">
+        <figure class="portrait portrait-about">
+          <img src="/avatar.svg" alt="{site.name}的水彩插画头像" width="800" height="800" />
+          <figcaption><span>Fig. 01</span> The Author — 水彩插画</figcaption>
+        </figure>
+        <ul class="fact-list">
         <li><span class="k">姓名</span><span class="v">{site.name} · {site.alias}</span></li>
         <li><span class="k">学校 / 专业</span><span class="v">{site.school}<br />{site.major}（{site.grade}）</span></li>
         <li><span class="k">方向</span><span class="v">{site.direction}</span></li>
         <li><span class="k">意向城市</span><span class="v">{site.cities.replace('意向城市：', '')}</span></li>
         <li><span class="k">GitHub</span><span class="v"><a class="u-link" href={site.github}>github.com/chaccine</a></span></li>
         <li><span class="k">邮箱</span><span class="v"><a class="u-link" href={`mailto:${site.email}`}>{site.email}</a></span></li>
-      </ul>
+        </ul>
+      </div>
     </div>
   </section>
 
