@@ -9,11 +9,25 @@ const { post } = Astro.props;
 const { Content } = post;
 ---
 <Base title={`${post.title} — 马晨彤 / Chac`} description={post.summary}>
-  <p><a href="/blog/">← 全部文章</a></p>
-  <div class="date">{post.date}</div>
-  <h1>{post.title}</h1>
-  <p class="lead">{post.summary}</p>
-  <article class="prose" style="margin-top:28px">
+  <section class="detail-head">
+    <a class="back-link u-link" href="/blog/"><span class="arr">←</span> 全部文章</a>
+    <div class="page-kicker rise d1" style="margin-top:28px">
+      <span class="label"><span class="zh">博客</span> — Notes &amp; Essays</span>
+    </div>
+    <h1 class="detail-title rise d2">{post.title}</h1>
+    <div class="detail-meta rise d3">
+      <span class="date">{post.date}</span>
+      <ul class="tags">{post.tags?.map((t: string) => <li>{t}</li>)}</ul>
+    </div>
+    <p class="detail-lede">{post.summary}</p>
+  </section>
+
+  <article class="prose">
     <Content />
   </article>
+
+  <div class="detail-foot">
+    <a class="u-link" href="/blog/">← 全部文章</a>
+    <a class="u-link" href="/about/">关于作者 →</a>
+  </div>
 </Base>

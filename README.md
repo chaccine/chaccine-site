@@ -16,7 +16,7 @@ src/
     blog/          # 每篇博客一个 .md，文件名即 URL，如 hello.md → /blog/hello/
   pages/           # 页面模板：index / projects / blog / about
   layouts/         # 全站布局与导航
-  styles/global.css# 全站样式（深蓝主题）
+  styles/global.css# 全站样式（极简编辑排版风：暖白纸面 + 衬线标题 + 砖红点缀）
 public/            # 静态文件（favicon 等），放这里的文件以 /文件名 访问
 ```
 

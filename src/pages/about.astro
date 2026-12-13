@@ -1,36 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, skillGroups, honors, campus } from '../data/site';
+
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base title="关于 — 马晨彤 / Chac">
-  <div class="eyebrow">About</div>
-  <h1>关于我</h1>
-  <p class="lead">{site.intro}</p>
-  <div class="meta">
-    <span class="pill">{site.school} · {site.major}</span>
-    <span class="pill">{site.grade}</span>
-    <span class="pill">{site.cities}</span>
-  </div>
+  <section class="page-head">
+    <div class="page-kicker rise d1">
+      <span class="label"><span class="zh">关于</span> — About the Author</span>
+    </div>
+    <div class="chapter-head rise d2">
+      <span class="big-no">§</span>
+      <h1>关于我</h1>
+      <span class="en">About the Author<br />Colophon</span>
+    </div>
 
-  <h2>技能<span class="en">SKILLS</span></h2>
-  <div class="skill-grid">
-    {skillGroups.map((g) => (
-      <div class="card">
-        <h3>{g.title}</h3>
-        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+    <div class="about-grid">
+      <div class="about-text rise d3">
+        <p>{site.intro}</p>
+        <p>
+          我的学习方式很「工程化」：<strong>先做一个能跑的东西，再回头补原理</strong>。
+          从实习项目里焊完第一块板子，到把重复劳动自动化，再到维护自己的云服务器和 AI 学习流水线——
+          每个项目都是一次把课堂知识落地的练习。
+        </p>
+        <p>
+          如果你对我的项目感兴趣，或者有实习与合作的机会，欢迎通过邮箱或 GitHub 联系我。
+        </p>
       </div>
-    ))}
-  </div>
+      <ul class="fact-list rise d4">
+        <li><span class="k">姓名</span><span class="v">{site.name} · {site.alias}</span></li>
+        <li><span class="k">学校 / 专业</span><span class="v">{site.school}<br />{site.major}（{site.grade}）</span></li>
+        <li><span class="k">方向</span><span class="v">{site.direction}</span></li>
+        <li><span class="k">意向城市</span><span class="v">{site.cities.replace('意向城市：', '')}</span></li>
+        <li><span class="k">GitHub</span><span class="v"><a class="u-link" href={site.github}>github.com/chaccine</a></span></li>
+        <li><span class="k">邮箱</span><span class="v"><a class="u-link" href={`mailto:${site.email}`}>{site.email}</a></span></li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>荣誉与证书<span class="en">HONORS</span></h2>
-  <div class="card"><ul class="plain">{honors.map((h) => <li>{h}</li>)}</ul></div>
+  <section class="chapter">
+    <div class="chapter-head">
+      <span class="big-no">01</span>
+      <h2>技能</h2>
+      <span class="en">Capabilities<br />Tools of the Trade</span>
+    </div>
+    <div class="skills">
+      {skillGroups.map((g, i) => (
+        <div class="skill-row">
+          <div class="cat">{g.title}</div>
+          <div class="items">
+            {g.items.map((item, j) => (
+              <>{j > 0 && <span class="sep">·</span>}<b>{item}</b></>
+            ))}
+          </div>
+          <span class="no">/ {pad(i + 1)}</span>
+        </div>
+      ))}
+    </div>
+  </section>
 
-  <h2>校园经历<span class="en">CAMPUS</span></h2>
-  <div class="card"><ul class="plain">{campus.map((c) => <li>{c}</li>)}</ul></div>
+  <section class="chapter">
+    <div class="chapter-head">
+      <span class="big-no">02</span>
+      <h2>荣誉与证书</h2>
+      <span class="en">Honors<br />Certificates</span>
+    </div>
+    <ul class="numbered">
+      {honors.map((h, i) => (
+        <li><span class="p-no">{pad(i + 1)}</span><span>{h}</span></li>
+      ))}
+    </ul>
+  </section>
 
-  <h2>联系方式<span class="en">CONTACT</span></h2>
-  <div class="card">
-    <p>GitHub：<a href={site.github}>github.com/chaccine</a></p>
-    <p>邮箱：<a href={`mailto:${site.email}`}>{site.email}</a></p>
-  </div>
+  <section class="chapter">
+    <div class="chapter-head">
+      <span class="big-no">03</span>
+      <h2>校园经历</h2>
+      <span class="en">Campus<br />Experience</span>
+    </div>
+    <ul class="numbered">
+      {campus.map((c, i) => (
+        <li><span class="p-no">{pad(i + 1)}</span><span>{c}</span></li>
+      ))}
+    </ul>
+  </section>
 </Base>

@@ -1,19 +1,41 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { posts } from '../../data/content';
+
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base title="博客 — 马晨彤 / Chac">
-  <div class="eyebrow">Blog</div>
-  <h1>博客</h1>
-  <p class="lead">学习笔记、项目记录和踩坑复盘。</p>
-  <div class="grid" style="margin-top:32px">
-    {posts.map((post) => (
-      <a class="card" href={`/blog/${post.slug}/`} style="color:inherit">
-        <div class="date">{post.date}</div>
-        <h3>{post.title}</h3>
-        <p>{post.summary}</p>
-        <div class="tags">{post.tags?.map((t) => <span class="tag">{t}</span>)}</div>
+  <section class="page-head">
+    <div class="page-kicker rise d1">
+      <span class="label"><span class="zh">博客</span> — Notes &amp; Essays</span>
+    </div>
+    <div class="chapter-head rise d2">
+      <span class="big-no">§</span>
+      <h1>博客</h1>
+      <span class="en">Notes &amp; Essays<br />Learning in Public</span>
+    </div>
+    <p class="chapter-intro rise d3">学习笔记、项目记录和踩坑复盘。</p>
+  </section>
+
+  <section>
+    {posts.length > 0 ? posts.map((post, i) => (
+      <a class="project" href={`/blog/${post.slug}/`}>
+        <span class="p-no">{pad(i + 1)}</span>
+        <div>
+          <h3>{post.title}</h3>
+          <p>{post.summary}</p>
+          <ul class="tags">{post.tags?.map((t: string) => <li>{t}</li>)}</ul>
+        </div>
+        <div class="meta"><span class="date">{post.date}</span></div>
       </a>
-    ))}
-  </div>
+    )) : (
+      <div class="blog-note">
+        <div>
+          <p class="quote">「学到的东西，<em>写下来</em>才算自己的。」</p>
+          <p>文章整理中，敬请期待。</p>
+        </div>
+        <div class="stamp"><span class="big">整理中</span><span class="small">Coming Soon</span></div>
+      </div>
+    )}
+  </section>
 </Base>

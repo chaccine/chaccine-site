@@ -7,14 +7,29 @@ export function getStaticPaths() {
 }
 const { project } = Astro.props;
 const { Content } = project;
+const statusClass = (s: string) =>
+  /已交付|已完成/.test(s) ? 'status done' : /进行|持续/.test(s) ? 'status live' : 'status';
 ---
 <Base title={`${project.title} — 马晨彤 / Chac`} description={project.summary}>
-  <p><a href="/projects/">← 全部项目</a></p>
-  <span class="status">{project.status}</span>
-  <h1>{project.title}</h1>
-  <p class="lead">{project.summary}</p>
-  <div class="tags">{project.tags?.map((t) => <span class="tag">{t}</span>)}</div>
-  <article class="prose" style="margin-top:28px">
+  <section class="detail-head">
+    <a class="back-link u-link" href="/projects/"><span class="arr">←</span> 全部项目</a>
+    <div class="page-kicker rise d1" style="margin-top:28px">
+      <span class="label"><span class="zh">项目</span> — Selected Works</span>
+    </div>
+    <h1 class="detail-title rise d2">{project.title}</h1>
+    <div class="detail-meta rise d3">
+      <span class={statusClass(project.status)}>{project.status}</span>
+      <ul class="tags">{project.tags?.map((t: string) => <li>{t}</li>)}</ul>
+    </div>
+    <p class="detail-lede">{project.summary}</p>
+  </section>
+
+  <article class="prose">
     <Content />
   </article>
+
+  <div class="detail-foot">
+    <a class="u-link" href="/projects/">← 全部项目</a>
+    <a class="u-link" href="/about/">关于作者 →</a>
+  </div>
 </Base>
