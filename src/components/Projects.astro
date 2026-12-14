@@ -1,0 +1,64 @@
+---
+import { projects } from '../data/content';
+import Icon from './Icon.astro';
+const { featured = false } = Astro.props;
+const filters = ['全部', ...new Set(projects.map(p => p.category).filter(Boolean))];
+const number = (i:number) => String(i+1).padStart(2,'0');
+---
+{featured ? (
+  <div class="selection">
+    {projects.slice(0,6).map((p,i) =>
+      <a class:list={['row', {selected:i===0}]} href={'/projects/'+p.slug+'/'}>
+        <span class="num">{number(i)}</span>
+        <h3>{p.title}</h3>
+        <span class="status">{p.status?.split(' · ').at(-1)}</span>
+        {p.cover && <img src={p.cover} width="980" height="653" alt="" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'}/>}
+        <Icon name="out"/>
+      </a>
+    )}
+  </div>
+) : (
+  <>
+    <div class="filters" role="group" aria-label="筛选项目" hidden>
+      {filters.map((filter,i) => <button type="button" aria-pressed={i === 0}>{filter}</button>)}
+    </div>
+    <div class="cards">
+      {projects.map((p,i) =>
+        <a class="project" href={'/projects/' + p.slug + '/'} data-category={p.category}>
+          <div class="pno">{number(i)} / {p.category} <span class="status">{p.status}</span></div>
+          {p.cover && <img width="980" height="653" src={p.cover} loading={i<2?'eager':'lazy'} alt=""/>}
+          <h2>{p.title}<Icon name="out"/></h2>
+          <p>{p.summary}</p>
+          <div class="tags">{p.tags?.map((t:string) => <span>{t}</span>)}</div>
+        </a>)}
+    </div>
+  </>
+)}
+<script>
+  const rows = document.querySelectorAll<HTMLElement>('.row');
+  rows.forEach(row => {
+    function select() {
+      rows.forEach(item => item.classList.toggle('selected', item === row));
+    }
+    row.addEventListener('focus', select);
+
+    row.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      if (!row.classList.contains('selected')) select();
+      const offset = event.clientX / window.innerWidth - .5;
+      row.style.setProperty('--tilt', offset * 6 + 'deg');
+    });
+    row.addEventListener('pointerleave', () => row.style.removeProperty('--tilt'));
+  });
+  const filters = document.querySelector<HTMLElement>('.filters');
+  if (filters) {
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll('button');
+    buttons.forEach((button,i) => button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelectorAll<HTMLElement>('[data-category]').forEach(card => {
+        card.hidden = i !== 0 && card.dataset.category !== button.textContent;
+      });
+    }));
+  }
+</script>

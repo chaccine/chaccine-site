@@ -1,73 +1,59 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import Icon from '../components/Icon.astro';
 const { title = site.title, description = site.intro } = Astro.props;
 const path = Astro.url.pathname;
-const links = [
-  { href: '/', label: '首页', idx: '01' },
-  { href: '/projects/', label: '项目', idx: '02' },
-  { href: '/blog/', label: '博客', idx: '03' },
-  { href: '/about/', label: '关于', idx: '04' },
-];
-const isActive = (href: string) =>
-  path === href || (href !== '/' && path.startsWith(href));
+const links = [['/', '首页'], ['/projects/', '项目'], ['/blog/', '博客'], ['/about/', '关于']];
 ---
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/avatar.svg" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title === site.title ? title : title + ' — Chac'}</title>
+    <meta name="description" content={description}/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('swiss-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
   <body id="top">
+    <a class="skip" href="#content">跳到正文</a>
     <header class="wrap">
-      <div class="masthead-top rise">
-        <span>Personal Journal</span>
-        <span class="mid">Qingdao <span class="accent-dot">·</span> China</span>
-        <span>Est. 2026 — No. 01</span>
-      </div>
-      <div class="rule-double"></div>
-      <nav class="main rise d1" aria-label="主导航">
-        <a class="logo" href="/">chaccine<em>.dev</em>
-          <small>Ma Chentong — Portfolio</small>
-        </a>
-        <ul class="nav-links">
-          {links.map((l) => (
-            <li>
-              <a href={l.href} class:list={['u-link', { active: isActive(l.href) }]}>
-                <span class="idx">{l.idx}</span>{l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <a class="brand" href="/"><i aria-hidden="true"></i>chaccine.dev</a>
+      <nav aria-label="主导航">
+        {links.map(([url,label]) =>
+          <a href={url} aria-current={path === url || (url !== '/' && path.startsWith(url)) ? 'page' : undefined}>{label}</a>)}
       </nav>
-      <div class="nav-rule"></div>
+      <div class="end">
+        {path !== '/' && <button class="theme" aria-label="夜间模式" title="切换昼夜"><img src="/favicon.svg" alt="" width="32" height="32"/></button>}
+        <a class="github" href={site.github}>GitHub<Icon name="out"/></a>
+      </div>
     </header>
-
-    <main class="wrap">
-      <slot />
-    </main>
-
+    <main id="content"><slot/></main>
     <footer>
       <div class="wrap">
-        <div class="footer-rule"></div>
-        <div class="footer-main">
-          <span class="label"><span class="zh">保持联系</span> — Get in Touch</span>
-          <div class="footer-domain">chaccine<em>.dev</em></div>
-          <div class="footer-links">
-            <a class="u-link" href={site.github}>GitHub ↗</a>
-            <a class="u-link" href={`mailto:${site.email}`}>{site.email} ↗</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© {new Date().getFullYear()} {site.name} {site.alias} · 保留所有权利</span>
-          <span>Set in Georgia &amp; Songti — 青岛</span>
-          <a class="to-top u-link" href="#top">回到顶部 ↑</a>
+        <div class="contact"><a href={'mailto:' + site.email}>{site.email}<Icon name="out"/></a></div>
+        <div class="baseline">
+          <span>© {new Date().getFullYear()} {site.name} / {site.alias}</span>
+          <a href={site.github}>GitHub ↗</a>
+          <a href="#top">回到顶部 ↑</a>
         </div>
       </div>
     </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.theme');
+      const root = document.documentElement;
+      const update = () => toggle?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      update();
+      toggle?.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        update();
+        try { localStorage.setItem('swiss-theme', root.dataset.theme); } catch {}
+      });
+    </script>
   </body>
 </html>

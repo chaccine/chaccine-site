@@ -1,15 +1,17 @@
 ---
 title: 个人云服务器运维
-summary: 维护两台个人云服务器（阿里云 + Azure）：Linux 服务部署、网络服务搭建、SSH 安全加固与流量监控。
+summary: 维护两台 Linux 云服务器，管理服务进程，排查运行日志，并用脚本监测流量。
 status: 持续运行中
 order: 5
-tags: [Linux, Azure, 阿里云, sing-box, 安全加固]
+cover: /swiss-server.webp
+category: 运维
+tags: [Linux, Azure, 阿里云, 安全加固]
 ---
 
 ## 内容
 
 - 在阿里云与 Azure 上部署和维护个人云服务器，运行自建服务与学习项目后端
-- 使用 sing-box 搭建网络服务，配置规则分流与链式转发
+- 维护网络服务，排查 DNS 和连接问题
 - SSH 安全加固：密钥登录、禁用密码登录、fail2ban 防暴力破解
 - 流量监控与保护：自写脚本统计出站流量，超限自动保护，避免云账单失控
 - 服务进程管理（pm2 / systemd）、日志排查、内存与磁盘资源优化

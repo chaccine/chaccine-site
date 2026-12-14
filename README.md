@@ -16,7 +16,7 @@ src/
     blog/          # 每篇博客一个 .md，文件名即 URL，如 hello.md → /blog/hello/
   pages/           # 页面模板：index / projects / blog / about
   layouts/         # 全站布局与导航
-  styles/global.css# 全站样式（极简编辑排版风：暖白纸面 + 衬线标题 + 砖红点缀）
+  styles/global.css# 全站样式（B 版瑞士海报风，黑白排版、橙色星标与昼夜模式）
 public/            # 静态文件（favicon 等），放这里的文件以 /文件名 访问
 ```
 
@@ -36,13 +36,15 @@ title: 项目名
 summary: 一句话简介（显示在卡片上）
 status: 进行中 / 已完成 / 课程设计（如实标注）
 order: 7
+category: 硬件
+cover: /swiss-board.webp
 tags: [标签1, 标签2]
 ---
 
 正文用 Markdown 写，## 是小标题。
 ```
 
-`order` 越小在列表越靠前。首页自动展示前 3 个项目。
+`order` 越小在列表越靠前。首页自动展示前 6 个项目。`category` 用于项目页筛选。`cover` 填写 `public/` 下的插画路径，推荐横向 3:2 的透明 WebP。插画仅用于表达项目主题。首页点击橙色星标可以切换昼夜模式。
 
 ### 新增博客文章
 

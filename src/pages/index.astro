@@ -1,141 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, skillGroups } from '../data/site';
-import { projects, posts } from '../data/content';
-
-const pad = (n: number) => String(n).padStart(2, '0');
-const statusClass = (s: string) =>
-  /已交付|已完成/.test(s) ? 'status done' : /进行|持续/.test(s) ? 'status live' : 'status';
-const featured = projects.slice(0, 3);
-const latest = posts.slice(0, 3);
+import Icon from '../components/Icon.astro';
+import Sections from '../components/Sections.astro';
+import { site } from '../data/site';
 ---
 <Base>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-kicker rise d1">
-      <span class="label"><span class="zh">嵌入式</span> × AI — {site.tagline}</span>
-    </div>
-    <div class="hero-name-row">
-      <h1 class="name rise d2">{site.name}
-        <span class="en">Ma Chentong <i>/</i> {site.alias}</span>
+  <div class="wrap">
+    <div class="poster">
+      <h1 aria-label="CHAC">
+        <svg viewBox="0 0 1524 365" fill="currentColor" aria-hidden="true">
+          <path id="letter-c" d="M397 154H262C260 118 243 97 207 97C163 97 147 132 147 184C147 234 164 268 207 268C241 268 258 249 260 212H397C396 312 326 365 202 365C75 365 0 304 0 183C0 68 73 0 205 0C323 0 396 54 397 154Z"/>
+          <path d="M402 11H533V116H628V10H766V354H624V226H533V353H402Z"/>
+          <path fill-rule="evenodd" d="M742 354 871 9H1058L1176 354H1027L1010 295H897L878 354ZM926 209H991L961 98Z"/>
+          <use href="#letter-c" x="1127"/>
+        </svg>
       </h1>
-      <figure class="portrait rise d3">
-        <img src="/avatar.svg" alt="{site.name}的水彩插画头像" width="800" height="800" />
-        <figcaption><span>Fig. 01</span> Portrait — 水彩插画</figcaption>
-      </figure>
+      <button class="theme star" type="button" aria-label="夜间模式" title="切换昼夜">
+        <img src="/favicon.svg" alt="" width="240" height="240"/>
+      </button>
     </div>
-
-    <div class="hero-grid">
-      <div class="rise d3">
-        <p class="lede">在电路与代码之间，学习如何把想法做成真正能运行的东西。</p>
-        <p class="lede-sub">{site.intro}</p>
-        <div class="hero-links">
-          <a class="u-link" href="/projects/">
-            <span class="cap">Projects</span> 看我的项目 <span class="arr">↗</span>
-          </a>
-          <a class="u-link" href={site.github}>
-            <span class="cap">GitHub</span> github.com/chaccine <span class="arr">↗</span>
-          </a>
-          <a class="u-link" href={`mailto:${site.email}`}>
-            <span class="cap">Email</span> {site.email} <span class="arr">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <dl class="dossier rise d4">
-        <div class="row"><dt>学校</dt><dd>{site.school}<br /><span class="en">Qingdao Univ. of Science &amp; Technology</span></dd></div>
-        <div class="row"><dt>专业</dt><dd>{site.major} · {site.grade}</dd></div>
-        <div class="row"><dt>方向</dt><dd>{site.direction}</dd></div>
-        <div class="row"><dt>意向城市</dt><dd>{site.cities.replace('意向城市：', '')}<br /><span class="en">Qingdao · Weifang</span></dd></div>
-        <div class="row"><dt>状态</dt><dd>在读 · 持续做项目中</dd></div>
-      </dl>
+    <div class="intro">
+      <a class="identity" href="/about/">{site.name}<small>MA CHENTONG</small></a>
+      <div class="study"><strong>{site.tagline}</strong><p>{site.school} · {site.major}</p></div>
+      <a class="jump" href="#projects">查看项目<Icon name="out"/></a>
     </div>
-  </section>
-
-  <!-- 目录 -->
-  <nav class="contents rise d5" aria-label="本页目录">
-    <a href="#projects"><span class="no">§ 01</span><span class="t">项目</span><span class="s">Selected Works</span></a>
-    <a href="#skills"><span class="no">§ 02</span><span class="t">技能</span><span class="s">Capabilities</span></a>
-    <a href="#blog"><span class="no">§ 03</span><span class="t">博客</span><span class="s">Notes &amp; Essays</span></a>
-    <a href="/about/"><span class="no">§ 04</span><span class="t">关于</span><span class="s">About the Author</span></a>
-  </nav>
-
-  <!-- §01 精选项目 -->
-  <section class="chapter" id="projects">
-    <div class="chapter-head">
-      <span class="big-no">01</span>
-      <h2>精选项目</h2>
-      <span class="en">Selected Works<br />2025 — Present</span>
-    </div>
-    <p class="chapter-intro">
-      硬件、自动化、AI 流水线和个人作品，状态如实标注：已交付的、已完成的、正在进行的、持续迭代的。
-    </p>
-    {featured.map((p, i) => (
-      <a class="project" href={`/projects/${p.slug}/`}>
-        <span class="p-no">{pad(i + 1)}</span>
-        <div>
-          <h3>{p.title}</h3>
-          <p>{p.summary}</p>
-          <ul class="tags">{p.tags?.map((t: string) => <li>{t}</li>)}</ul>
-        </div>
-        <div class="meta"><span class={statusClass(p.status)}>{p.status}</span></div>
-      </a>
-    ))}
-    <p class="chapter-more"><a class="u-link" href="/projects/">全部 {projects.length} 个项目 <span class="arr">→</span></a></p>
-  </section>
-
-  <!-- §02 技能 -->
-  <section class="chapter" id="skills">
-    <div class="chapter-head">
-      <span class="big-no">02</span>
-      <h2>技能</h2>
-      <span class="en">Capabilities<br />Tools of the Trade</span>
-    </div>
-    <div class="skills">
-      {skillGroups.map((g, i) => (
-        <div class="skill-row">
-          <div class="cat">{g.title}</div>
-          <div class="items">
-            {g.items.map((item, j) => (
-              <>{j > 0 && <span class="sep">·</span>}<b>{item}</b></>
-            ))}
-          </div>
-          <span class="no">/ {pad(i + 1)}</span>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- §03 最新博客 -->
-  <section class="chapter" id="blog">
-    <div class="chapter-head">
-      <span class="big-no">03</span>
-      <h2>最新博客</h2>
-      <span class="en">Notes &amp; Essays<br />Learning in Public</span>
-    </div>
-    {latest.length > 0 ? (
-      <>
-        {latest.map((post, i) => (
-          <a class="project" href={`/blog/${post.slug}/`}>
-            <span class="p-no">{pad(i + 1)}</span>
-            <div>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-              <ul class="tags">{post.tags?.map((t: string) => <li>{t}</li>)}</ul>
-            </div>
-            <div class="meta"><span class="date">{post.date}</span></div>
-          </a>
-        ))}
-        <p class="chapter-more"><a class="u-link" href="/blog/">全部文章 <span class="arr">→</span></a></p>
-      </>
-    ) : (
-      <div class="blog-note">
-        <div>
-          <p class="quote">「学到的东西，<em>写下来</em>才算自己的。」</p>
-          <p>博客将记录学习笔记、项目记录和踩坑复盘。文章整理中，敬请期待。</p>
-        </div>
-        <div class="stamp"><span class="big">整理中</span><span class="small">Coming Soon</span></div>
-      </div>
-    )}
-  </section>
+  </div>
+  <Sections/>
 </Base>

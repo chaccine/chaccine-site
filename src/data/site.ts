@@ -3,7 +3,7 @@ export const site = {
   name: '马晨彤',
   alias: 'Chac',
   title: '马晨彤 / Chac — 嵌入式 + AI',
-  tagline: 'Embedded Systems × AI',
+  tagline: '嵌入式系统 × AI 工具链',
   school: '青岛科技大学',
   major: '电子信息科学与技术',
   grade: '大三在读（2026–2027 学年）',
@@ -12,7 +12,7 @@ export const site = {
   github: 'https://github.com/chaccine',
   email: 'chaccine@gmail.com',
   intro:
-    '你好，我是马晨彤（Chac），青岛科技大学电子信息科学与技术专业大三学生。我的方向是嵌入式系统与 AI 的结合：一边学单片机、PCB 设计和信号处理，一边用 AI 工具链和多智能体协作把想法做成能跑的项目。这里记录我的项目、学习笔记和折腾过程。',
+    '我在青岛科技大学读电子信息科学与技术，喜欢做电路、写代码，也用 AI 把重复的工作变成自动化工具。',
 };
 
 export const skillGroups = [
@@ -37,7 +37,6 @@ export const skillGroups = [
 export const honors = [
   '西门子杯（Siemens Cup）省级三等奖',
   'CET-4 已通过',
-  'CET-6 已参加，成绩待公布',
 ];
 
 export const campus = [

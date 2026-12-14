@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+import Posts from './Posts.astro';
+---
+<div class="wrap">
+  <section class="section" id="projects">
+    <div class="heading"><h2>精选项目</h2><small>SELECTED WORKS</small>
+      <a href="/projects/">全部项目 <Icon name="out" size={17}/></a>
+    </div>
+    <Projects featured/>
+  </section>
+  <div id="skills"><Skills/></div>
+  <section id="blog" class="section">
+    <div class="heading"><h2>最新博客</h2><small>NOTES</small>
+      <a href="/blog/">全部文章 <Icon name="out" size={17}/></a>
+    </div>
+    <Posts latest/>
+  </section>
+</div>

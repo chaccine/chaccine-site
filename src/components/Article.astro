@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+const { entry, next, blog = false } = Astro.props;
+const section = blog ? '/blog/' : '/projects/';
+const { Content } = entry;
+---
+<Base title={entry.title} description={entry.summary}>
+  <div class="wrap reading">
+    <a class="back" href={section}><Icon name="back" size={17}/>{blog ? '全部文章' : '全部项目'}</a>
+    <article>
+      <div class="article-title">
+        <div>
+          {blog ? <time datetime={entry.date}>{entry.date.replaceAll('-', '.')}</time> : <div class="eyebrow">{entry.status}</div>}
+          <h1>{entry.title}</h1>
+          <div class="tags">{entry.tags?.map((tag:string) => <span>{tag}</span>)}</div>
+        </div>
+        {entry.cover && <figure><img src={entry.cover} alt="" width="980" height="653"/><figcaption>项目主题插画</figcaption></figure>}
+      </div>
+      <p class="abstract">{entry.summary}</p>
+      <div class="prose"><Content /></div>
+    </article>
+    <div class="article-foot">
+      <a href="/about/">关于作者</a>
+      {next && <a href={section + next.slug + '/'}>{next.title}<Icon name="arrow" size={18}/></a>}
+    </div>
+  </div>
+</Base>
