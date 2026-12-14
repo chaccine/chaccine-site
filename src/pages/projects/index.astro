@@ -1,37 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects } from '../../data/content';
-
-const pad = (n: number) => String(n).padStart(2, '0');
-const statusClass = (s: string) =>
-  /已交付|已完成/.test(s) ? 'status done' : /进行|持续/.test(s) ? 'status live' : 'status';
+import Projects from '../../components/Projects.astro';
 ---
-<Base title="项目 — 马晨彤 / Chac">
-  <section class="page-head">
-    <div class="page-kicker rise d1">
-      <span class="label"><span class="zh">项目</span> — Selected Works</span>
-    </div>
-    <div class="chapter-head rise d2">
-      <span class="big-no">§</span>
-      <h1>项目</h1>
-      <span class="en">Selected Works<br />2025 — Present</span>
-    </div>
-    <p class="chapter-intro rise d3">
-      硬件、自动化、AI 流水线和个人作品。状态如实标注：进行中的就是进行中。
-    </p>
-  </section>
-
-  <section>
-    {projects.map((p, i) => (
-      <a class="project" href={`/projects/${p.slug}/`}>
-        <span class="p-no">{pad(i + 1)}</span>
-        <div>
-          <h3>{p.title}</h3>
-          <p>{p.summary}</p>
-          <ul class="tags">{p.tags?.map((t: string) => <li>{t}</li>)}</ul>
-        </div>
-        <div class="meta"><span class={statusClass(p.status)}>{p.status}</span></div>
-      </a>
-    ))}
-  </section>
+<Base title="项目" description="马晨彤的硬件设计、自动化、AI 工具与个人网页项目，记录开发过程和当前进度。">
+  <div class="wrap">
+    <div class="page-title"><div class="eyebrow">/ PROJECTS</div><h1>项目</h1></div>
+    <Projects/>
+  </div>
 </Base>

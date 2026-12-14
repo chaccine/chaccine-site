@@ -1,73 +1,52 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-const { title = site.title, description = site.intro } = Astro.props;
+import Icon from '../components/Icon.astro';
+const { title, description = site.intro, image = '/nightfall.png' } = Astro.props;
+const pageTitle = title ? title + ' — ' + site.name + ' / ' + site.alias : site.title;
 const path = Astro.url.pathname;
-const links = [
-  { href: '/', label: '首页', idx: '01' },
-  { href: '/projects/', label: '项目', idx: '02' },
-  { href: '/blog/', label: '博客', idx: '03' },
-  { href: '/about/', label: '关于', idx: '04' },
-];
-const isActive = (href: string) =>
-  path === href || (href !== '/' && path.startsWith(href));
+const links = [['/', '首页'], ['/projects/', '项目'], ['/blog/', '博客'], ['/about/', '关于']];
+const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <meta name="theme-color" content="#070f20" />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={path.startsWith('/blog/') && path !== '/blog/' ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/avatar.svg" />
+    <slot name="head"/>
   </head>
   <body id="top">
-    <header class="wrap">
-      <div class="masthead-top rise">
-        <span>Personal Journal</span>
-        <span class="mid">Qingdao <span class="accent-dot">·</span> China</span>
-        <span>Est. 2026 — No. 01</span>
-      </div>
-      <div class="rule-double"></div>
-      <nav class="main rise d1" aria-label="主导航">
-        <a class="logo" href="/">chaccine<em>.dev</em>
-          <small>Ma Chentong — Portfolio</small>
-        </a>
-        <ul class="nav-links">
-          {links.map((l) => (
-            <li>
-              <a href={l.href} class:list={['u-link', { active: isActive(l.href) }]}>
-                <span class="idx">{l.idx}</span>{l.label}
-              </a>
-            </li>
+    <a class="skip" href="#main">跳到正文</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="Chac 首页"><img src="/favicon.svg" alt="" width="34" height="34" />Chac<span>.</span></a>
+        <nav aria-label="主导航">
+          {links.map(([url, label]) => (
+            <a href={url} aria-current={path === url ? 'page' : url !== '/' && path.startsWith(url) ? 'location' : undefined}>{label}</a>
           ))}
-        </ul>
-      </nav>
-      <div class="nav-rule"></div>
-    </header>
-
-    <main class="wrap">
-      <slot />
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <div class="footer-rule"></div>
-        <div class="footer-main">
-          <span class="label"><span class="zh">保持联系</span> — Get in Touch</span>
-          <div class="footer-domain">chaccine<em>.dev</em></div>
-          <div class="footer-links">
-            <a class="u-link" href={site.github}>GitHub ↗</a>
-            <a class="u-link" href={`mailto:${site.email}`}>{site.email} ↗</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© {new Date().getFullYear()} {site.name} {site.alias} · 保留所有权利</span>
-          <span>Set in Georgia &amp; Songti — 青岛</span>
-          <a class="to-top u-link" href="#top">回到顶部 ↑</a>
+        </nav>
+        <div class="social">
+          <a href={site.github} aria-label="GitHub 主页" title="GitHub"><Icon name="github" size={21}/></a>
+          <a href={'mailto:' + site.email} aria-label="发送邮件" title="发送邮件"><Icon name="mail" size={22}/></a>
         </div>
       </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <div><img src="/favicon.svg" alt="" width="24" height="24"/> © {new Date().getFullYear()} {site.alias} · {site.name}</div>
+      <a href={site.github}>GitHub <Icon name="out" size={14}/></a>
+      <a href={'mailto:' + site.email}>{site.email}</a>
+      <a class="top" href="#top" aria-label="回到顶部"><Icon name="up" size={18}/></a>
     </footer>
   </body>
 </html>

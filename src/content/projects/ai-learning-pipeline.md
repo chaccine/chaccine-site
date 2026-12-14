@@ -1,8 +1,10 @@
 ---
 title: AI 学习流水线
-summary: 把学习资料自动变成可检索笔记：Bilibili 收藏视频转写整理成 Notion 笔记，教材 PDF 用 MinerU OCR 转成 AI 可读的 Markdown。
+summary: 把课程视频和扫描教材整理成可检索的笔记。已跑通一集课程，完成 247 页教材的转换。
 status: 持续迭代中
-order: 4
+order: 3
+category: AI 工具
+cover: /ai-learning-pipeline.png
 tags: [语音转写, OCR, Notion, MinerU, Python]
 ---
 
@@ -14,7 +16,7 @@ tags: [语音转写, OCR, Notion, MinerU, Python]
 
 ### 教材 → Markdown
 
-用 MinerU 云端模型把扫描版教材 PDF 解析成结构化 Markdown，按章节切分后喂给 AI 做答疑和复习材料。已完成一本 247 页教材的完整转换（分卷处理、合并、章节拆分）。
+用 MinerU 云端模型把扫描版教材 PDF 解析成结构化 Markdown，按章节切分后喂给 AI 做答疑和复习材料。我把一本 247 页的扫描教材分两批转换，合并后按 8 章拆分。这样复习时可以直接选取对应章节，减少一次送入模型的无关内容。
 
 ## 意义
 

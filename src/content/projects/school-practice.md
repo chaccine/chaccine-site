@@ -1,8 +1,10 @@
 ---
-title: 学校实习项目
-summary: 独立完成一个完整硬件项目的全流程：原理图设计、PCB 绘制、焊接、调试测试、单片机程序与蓝牙配套软件开发。
+title: 单片机与蓝牙通信实习
+summary: 从原理图、PCB 到焊接调试，独立完成单片机程序和蓝牙配套软件，实现无线通信。
 status: 已完成
-order: 3
+order: 4
+category: 硬件
+cover: /school-practice.png
 tags: [PCB 设计, 焊接调试, 单片机, 蓝牙]
 ---
 

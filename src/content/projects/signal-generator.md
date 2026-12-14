@@ -1,8 +1,10 @@
 ---
 title: 多路信号发生器
-summary: 电子系统课程设计：基于 LM324 运放与 SN74LS00 逻辑门的多波形信号发生器，配合 STM32F407 ADC 采样与 FFT 频谱显示。
+summary: 设计四路波形输出电路，计划通过 STM32F407 采样并显示频谱。PCB 已多次迭代，待焊接实测。
 status: 课程设计 · 进行中
-order: 2
+order: 1
+category: 硬件
+cover: /signal-generator.png
 tags: [模拟电路, 嘉立创 EDA, STM32F407, FFT]
 ---
 
@@ -15,7 +17,7 @@ tags: [模拟电路, 嘉立创 EDA, STM32F407, FFT]
 - 核心器件：LM324 四运放 + SN74LS00 四与非门，单 +5V 供电
 - 输出：SQ / COS / SIN / PULSE 四路信号
 - 使用嘉立创 EDA 专业版完成原理图与 PCB 设计，AI 辅助检查与优化布局
-- 后续版本加入 3.3V ADC 调理电路，信号送入 STM32F407 的 ADC 采样，程序完成 FFT 运算并驱动 4.3 寸屏显示
+- 计划在后续版本加入 3.3V ADC 调理电路，信号送入 STM32F407 的 ADC 采样，目标是用程序完成 FFT 运算并驱动 4.3 寸屏显示
 
 ## 状态
 

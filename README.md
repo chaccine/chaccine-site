@@ -16,7 +16,8 @@ src/
     blog/          # 每篇博客一个 .md，文件名即 URL，如 hello.md → /blog/hello/
   pages/           # 页面模板：index / projects / blog / about
   layouts/         # 全站布局与导航
-  styles/global.css# 全站样式（极简编辑排版风：暖白纸面 + 衬线标题 + 砖红点缀）
+  components/      # 项目卡片、技能、博客列表、正文和图标
+  styles/global.css# 全站样式（深蓝像素夜景、薄荷绿强调色）
 public/            # 静态文件（favicon 等），放这里的文件以 /文件名 访问
 ```
 
@@ -36,13 +37,15 @@ title: 项目名
 summary: 一句话简介（显示在卡片上）
 status: 进行中 / 已完成 / 课程设计（如实标注）
 order: 7
+category: 硬件
+cover: /example.png
 tags: [标签1, 标签2]
 ---
 
 正文用 Markdown 写，## 是小标题。
 ```
 
-`order` 越小在列表越靠前。首页自动展示前 3 个项目。
+`order` 越小在列表越靠前。首页自动展示前 3 个项目。`category` 决定项目筛选分组。可选的 `cover` 对应 public/ 下的主题插画，现有尺寸为 192 × 98 像素。无插画时省略此字段即可。实物照片和实测结果请放在正文并标注来源，发布前检查是否包含敏感信息。
 
 ### 新增博客文章
 
