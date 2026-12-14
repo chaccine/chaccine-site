@@ -1,0 +1,12 @@
+html{color-scheme:dark;--bg:#04070e;--ink:#f8f9ff;--button:transparent;--buttontext:#fff;--accent:#9dcfff;--soft:#c3cede;--muted:#94aaca;--hover:#b5deff09;--rule:#cddfff38;--radius:99px;--nav:clamp(15px,1.19vw,22px);--active:currentColor}
+[data-light=day]{--bg:#0b1c32;--soft:#d3e2ef;--accent:#a8edff;--muted:#b5cbe1}
+.brand{font-size:clamp(13px,1.08vw,22px);letter-spacing:.53em;font-weight:400;gap:1.45vw}
+.bar{height:clamp(68px,4.6vw,100px)}
+.bar nav{gap:5.6vw}
+.bar .switch svg{width:clamp(18px,1.4vw,27px)}
+h1,h2,h3{font-weight:480;letter-spacing:.04em}
+.btn{border-color:#fff9}
+.primary:hover{color:#050914}
+@media(max-width:970px){.brand{letter-spacing:.28em}.bar nav{gap:3vw}}
+@media(max-width:590px){.bar nav{gap:4vw}.brand svg{width:37px}}
+@media(max-width:365px){.bar nav{gap:2.5vw}}

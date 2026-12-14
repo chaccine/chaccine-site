@@ -1,8 +1,9 @@
 ---
-title: 拾光 shiguang
-summary: 个人趣味项目：一组公开在 GitHub 上的网页小作品，包括音乐节奏小游戏等，用 AI 辅助开发快速把想法做成可玩的页面。
+title: 拾光 Shiguang
+summary: 把游戏和音乐里的灵感做成网页小作品，尝试用 JavaScript 和 AI 辅助开发设计互动玩法。
 status: 个人项目 · 持续更新
 order: 6
+category: Web
 tags: [Web, JavaScript, GitHub Pages]
 ---
 

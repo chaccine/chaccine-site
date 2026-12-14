@@ -1,0 +1,8 @@
+---
+const { mode } = Astro.props;
+---
+<svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {mode === 'night' ? <path d="M17 3a11 11 0 1 0 8 16A11 11 0 0 1 17 3Z"/> :
+    mode === 'dusk' ? <path d="M2 19h24M6 23h16M7 15a7 7 0 0 1 14 0M14 3v3M3 6l2 2m20-2-2 2"/> :
+    <><circle cx="14" cy="14" r="7"/><path d="M14 1v3m0 20v3M1 14h3m20 0h3M5 5l2 2m14 14 2 2M5 23l2-2M21 7l2-2"/></>}
+</svg>

@@ -1,73 +1,83 @@
 ---
 import '../styles/global.css';
+import '../styles/palette.css';
 import { site } from '../data/site';
-const { title = site.title, description = site.intro } = Astro.props;
+import Icon from '../components/Icon.astro';
+import LightIcon from '../components/LightIcon.astro';
+const { title, description = site.intro } = Astro.props;
+const pageTitle = title ? title + ' — ' + site.name + ' / ' + site.alias : site.title;
 const path = Astro.url.pathname;
-const links = [
-  { href: '/', label: '首页', idx: '01' },
-  { href: '/projects/', label: '项目', idx: '02' },
-  { href: '/blog/', label: '博客', idx: '03' },
-  { href: '/about/', label: '关于', idx: '04' },
-];
-const isActive = (href: string) =>
-  path === href || (href !== '/' && path.startsWith(href));
+const links = [['/', '首页'], ['/projects/', '项目'], ['/blog/', '博客'], ['/about/', '关于']];
+const canonical = new URL(path, Astro.site);
+const modes = ['night','day'];
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-light={modes[0]} data-modes={modes.join(' ')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/avatar.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={path.startsWith('/blog/') && path !== '/blog/' ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/orbit-'+modes[0]+'.webp', Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <script is:inline>
+      try {
+        const root = document.documentElement;
+        const saved = localStorage.getItem('chac-orbit');
+        if (root.dataset.modes.split(' ').includes(saved)) root.dataset.light = saved;
+      } catch {}
+    </script>
+    <slot name="head"/>
   </head>
-  <body id="top">
-    <header class="wrap">
-      <div class="masthead-top rise">
-        <span>Personal Journal</span>
-        <span class="mid">Qingdao <span class="accent-dot">·</span> China</span>
-        <span>Est. 2026 — No. 01</span>
-      </div>
-      <div class="rule-double"></div>
-      <nav class="main rise d1" aria-label="主导航">
-        <a class="logo" href="/">chaccine<em>.dev</em>
-          <small>Ma Chentong — Portfolio</small>
-        </a>
-        <ul class="nav-links">
-          {links.map((l) => (
-            <li>
-              <a href={l.href} class:list={['u-link', { active: isActive(l.href) }]}>
-                <span class="idx">{l.idx}</span>{l.label}
-              </a>
-            </li>
+  <body id="top" class:list={[{ home: path === '/' }]}>
+    <a class="skip" href="#main">跳到正文</a>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/" aria-label="Chac 首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 38" fill="none" stroke="currentColor" stroke-width="1.5"><g transform="rotate(-22 30 19)"><ellipse cx="30" cy="19" rx="28" ry="8"/><circle cx="55" cy="15.5" r="3.1" fill="currentColor"/><path fill="currentColor" d="M40 25.8l7-3-3 4z"/></g></svg><span>CHAC ORBIT</span></a>
+        <nav aria-label="主导航">
+          {links.map(([url, label]) => (
+            <a href={url} aria-current={path === url ? 'page' : url !== '/' && path.startsWith(url) ? 'location' : undefined}>{label}</a>
           ))}
-        </ul>
-      </nav>
-      <div class="nav-rule"></div>
-    </header>
-
-    <main class="wrap">
-      <slot />
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <div class="footer-rule"></div>
-        <div class="footer-main">
-          <span class="label"><span class="zh">保持联系</span> — Get in Touch</span>
-          <div class="footer-domain">chaccine<em>.dev</em></div>
-          <div class="footer-links">
-            <a class="u-link" href={site.github}>GitHub ↗</a>
-            <a class="u-link" href={`mailto:${site.email}`}>{site.email} ↗</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© {new Date().getFullYear()} {site.name} {site.alias} · 保留所有权利</span>
-          <span>Set in Georgia &amp; Songti — 青岛</span>
-          <a class="to-top u-link" href="#top">回到顶部 ↑</a>
+        </nav>
+        <div class="social">
+          <a href={site.github} aria-label="GitHub 主页"><span>GitHub</span><Icon name="out" size={18}/><Icon name="github" size={20}/></a>
+          <button class="switch" aria-label="切换昼夜" data-cycle>
+            {modes.map(mode => <span class={'only-'+mode}><LightIcon mode={mode}/></span>)}
+          </button>
         </div>
       </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <div>© {new Date().getFullYear()} {site.alias} · {site.name}</div>
+      <a href={site.github}>GitHub <Icon name="out" size={14}/></a>
+      <a href={'mailto:' + site.email}>{site.email}</a>
+      <a class="top" href="#top" aria-label="回到顶部"><Icon name="up" size={18}/></a>
     </footer>
+    <script>
+      const root = document.documentElement;
+      const modes = root.dataset.modes!.split(' ');
+      const names:Record<string,string> = { day:'白天', dusk:'黄昏', night:'夜晚' };
+      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-light]');
+      const cycles = document.querySelectorAll<HTMLButtonElement>('[data-cycle]');
+      function apply(mode: string) {
+        root.dataset.light = mode;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLight === mode)));
+        const next = modes[(modes.indexOf(mode)+1) % modes.length];
+        cycles.forEach(b => {
+          b.title = '切换到' + names[next];
+          b.setAttribute('aria-label', b.title);
+          b.onclick = () => apply(next);
+        });
+        try { localStorage.setItem('chac-orbit',mode) } catch {}
+      }
+      buttons.forEach(b => b.onclick = () => apply(b.dataset.setLight!));
+      apply(root.dataset.light!);
+    </script>
   </body>
 </html>

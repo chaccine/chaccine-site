@@ -1,0 +1,28 @@
+---
+const { name, size = 20 } = Astro.props
+const paths: Record<string,string> = {
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  up: 'M12 20V4m-6 6 6-6 6 6',
+  down: 'M12 4v16m-6-6 6 6 6-6',
+  out: 'M5 19 19 5M6 5h13v13',
+  back: 'M20 12H4m6-6-6 6 6 6',
+  mail: 'M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM3 6l9 7 9-7',
+  person: 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2q0-5 8-5t8 5v2',
+  terminal: 'M3 5l7 7-7 7m10 0h8',
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  play: 'M6 4v16l13-8z',
+  pause: 'M8 5v14m8-14v14',
+  menu: 'M3 6h18M3 12h18M3 18h18',
+}
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  {name === 'github' ? (
+    <path fill="currentColor" d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08a4.5 4.5 0 0 1 1.2 3.13c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+  ) : name === 'folder' ? (
+    <path fill="currentColor" d="M2 4h8v2h10v2H4v10h1v-6h1v-2h17v4h-1v4h-1v2H2z"/>
+  ) : name === 'notes' ? (
+    <path fill="currentColor" fill-rule="evenodd" d="M5 2h16v20H5v-2H2v-2h3v-5H2v-2h3V6H2V4h3zm4 5v2h8V7zm0 5v2h6v-2z"/>
+  ) : name === 'chip' ? (
+    <path fill="currentColor" fill-rule="evenodd" d="M5 5h2V1h2v4h2V1h2v4h2V1h2v4h2v2h4v2h-4v2h4v2h-4v2h4v2h-4v2h-2v4h-2v-4h-2v4h-2v-4H9v4H7v-4H5v-2H1v-2h4v-2H1v-2h4V9H1V7h4zm3 3v8h8V8z"/>
+  ) : <path d={paths[name]} stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>}
+</svg>

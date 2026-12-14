@@ -1,141 +1,117 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, skillGroups } from '../data/site';
-import { projects, posts } from '../data/content';
-
-const pad = (n: number) => String(n).padStart(2, '0');
-const statusClass = (s: string) =>
-  /已交付|已完成/.test(s) ? 'status done' : /进行|持续/.test(s) ? 'status live' : 'status';
-const featured = projects.slice(0, 3);
-const latest = posts.slice(0, 3);
+import { site } from '../data/site';
+import Icon from '../components/Icon.astro';
+import Sections from '../components/Sections.astro';
+import Satellite from '../components/Satellite.astro';
+import '../styles/orbit.css';
+const stops = [
+  ['项目','#projects','嵌入式、自动化与 AI'],
+  ['技术栈','#skills','编程、硬件与开发工具'],
+  ['博客','#blog','学习笔记与项目复盘'],
+  ['关于','/about/','个人经历与联系方式']
+];
 ---
 <Base>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-kicker rise d1">
-      <span class="label"><span class="zh">嵌入式</span> × AI — {site.tagline}</span>
-    </div>
-    <div class="hero-name-row">
-      <h1 class="name rise d2">{site.name}
-        <span class="en">Ma Chentong <i>/</i> {site.alias}</span>
-      </h1>
-      <figure class="portrait rise d3">
-        <img src="/avatar.svg" alt="{site.name}的水彩插画头像" width="800" height="800" />
-        <figcaption><span>Fig. 01</span> Portrait — 水彩插画</figcaption>
-      </figure>
-    </div>
-
-    <div class="hero-grid">
-      <div class="rise d3">
-        <p class="lede">在电路与代码之间，学习如何把想法做成真正能运行的东西。</p>
-        <p class="lede-sub">{site.intro}</p>
-        <div class="hero-links">
-          <a class="u-link" href="/projects/">
-            <span class="cap">Projects</span> 看我的项目 <span class="arr">↗</span>
-          </a>
-          <a class="u-link" href={site.github}>
-            <span class="cap">GitHub</span> github.com/chaccine <span class="arr">↗</span>
-          </a>
-          <a class="u-link" href={`mailto:${site.email}`}>
-            <span class="cap">Email</span> {site.email} <span class="arr">↗</span>
-          </a>
-        </div>
+  <section class="orbit" aria-label="Chac Orbit">
+    <div class="scene">
+      <img class="scenery night" src="/orbit-night.webp" width="1672" height="941" alt="" fetchpriority="high"/>
+      <img class="scenery day" src="/orbit-day.webp" width="1672" height="941" alt=""/>
+      <div class="stars" aria-hidden="true">{[12,51,22,73,34,42,18,63,6,87,47,9].map((x,i) =>
+        <i style={'left:'+x+'%;top:'+(6+(i*47% (x<35?83:19)))+'%;animation-delay:-'+i*.61+'s'}></i>)}</div>
+      <svg class="arc" viewBox="0 0 1672 941" aria-hidden="true" fill="none" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="path" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#9dc7fb" stop-opacity=".3"/><stop offset="1" stop-color="white" stop-opacity=".84"/>
+          </linearGradient>
+        </defs>
+        <path d="M777 348C484 475 488 526 894 462Q1367 374 1554 276C1718 190 1433 111 1203 137C1059 153 950 217 841 314" stroke="url(#path)" stroke-width="1.1"/>
+      </svg>
+      <button class="sat" aria-label="卫星 · 轨道导航" aria-haspopup="dialog"><Satellite/><span>轨道导航</span></button>
+      <div class="pins" aria-live="polite">
+        {stops.map(([label,href],i) => <a class="pin" href={href} hidden={i!==0}><span/>0{i+1}　{label}</a>)}
       </div>
-
-      <dl class="dossier rise d4">
-        <div class="row"><dt>学校</dt><dd>{site.school}<br /><span class="en">Qingdao Univ. of Science &amp; Technology</span></dd></div>
-        <div class="row"><dt>专业</dt><dd>{site.major} · {site.grade}</dd></div>
-        <div class="row"><dt>方向</dt><dd>{site.direction}</dd></div>
-        <div class="row"><dt>意向城市</dt><dd>{site.cities.replace('意向城市：', '')}<br /><span class="en">Qingdao · Weifang</span></dd></div>
-        <div class="row"><dt>状态</dt><dd>在读 · 持续做项目中</dd></div>
-      </dl>
+      <button class="sun" data-cycle aria-label="切换昼夜"></button>
     </div>
-  </section>
-
-  <!-- 目录 -->
-  <nav class="contents rise d5" aria-label="本页目录">
-    <a href="#projects"><span class="no">§ 01</span><span class="t">项目</span><span class="s">Selected Works</span></a>
-    <a href="#skills"><span class="no">§ 02</span><span class="t">技能</span><span class="s">Capabilities</span></a>
-    <a href="#blog"><span class="no">§ 03</span><span class="t">博客</span><span class="s">Notes &amp; Essays</span></a>
-    <a href="/about/"><span class="no">§ 04</span><span class="t">关于</span><span class="s">About the Author</span></a>
-  </nav>
-
-  <!-- §01 精选项目 -->
-  <section class="chapter" id="projects">
-    <div class="chapter-head">
-      <span class="big-no">01</span>
-      <h2>精选项目</h2>
-      <span class="en">Selected Works<br />2025 — Present</span>
-    </div>
-    <p class="chapter-intro">
-      硬件、自动化、AI 流水线和个人作品，状态如实标注：已交付的、已完成的、正在进行的、持续迭代的。
-    </p>
-    {featured.map((p, i) => (
-      <a class="project" href={`/projects/${p.slug}/`}>
-        <span class="p-no">{pad(i + 1)}</span>
-        <div>
-          <h3>{p.title}</h3>
-          <p>{p.summary}</p>
-          <ul class="tags">{p.tags?.map((t: string) => <li>{t}</li>)}</ul>
-        </div>
-        <div class="meta"><span class={statusClass(p.status)}>{p.status}</span></div>
-      </a>
-    ))}
-    <p class="chapter-more"><a class="u-link" href="/projects/">全部 {projects.length} 个项目 <span class="arr">→</span></a></p>
-  </section>
-
-  <!-- §02 技能 -->
-  <section class="chapter" id="skills">
-    <div class="chapter-head">
-      <span class="big-no">02</span>
-      <h2>技能</h2>
-      <span class="en">Capabilities<br />Tools of the Trade</span>
-    </div>
-    <div class="skills">
-      {skillGroups.map((g, i) => (
-        <div class="skill-row">
-          <div class="cat">{g.title}</div>
-          <div class="items">
-            {g.items.map((item, j) => (
-              <>{j > 0 && <span class="sep">·</span>}<b>{item}</b></>
-            ))}
-          </div>
-          <span class="no">/ {pad(i + 1)}</span>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- §03 最新博客 -->
-  <section class="chapter" id="blog">
-    <div class="chapter-head">
-      <span class="big-no">03</span>
-      <h2>最新博客</h2>
-      <span class="en">Notes &amp; Essays<br />Learning in Public</span>
-    </div>
-    {latest.length > 0 ? (
-      <>
-        {latest.map((post, i) => (
-          <a class="project" href={`/blog/${post.slug}/`}>
-            <span class="p-no">{pad(i + 1)}</span>
-            <div>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-              <ul class="tags">{post.tags?.map((t: string) => <li>{t}</li>)}</ul>
-            </div>
-            <div class="meta"><span class="date">{post.date}</span></div>
-          </a>
-        ))}
-        <p class="chapter-more"><a class="u-link" href="/blog/">全部文章 <span class="arr">→</span></a></p>
-      </>
-    ) : (
-      <div class="blog-note">
-        <div>
-          <p class="quote">「学到的东西，<em>写下来</em>才算自己的。」</p>
-          <p>博客将记录学习笔记、项目记录和踩坑复盘。文章整理中，敬请期待。</p>
-        </div>
-        <div class="stamp"><span class="big">整理中</span><span class="small">Coming Soon</span></div>
+    <div class="pilot">
+      <div class="call">MA CHENTONG　 /　 CHAC</div>
+      <h1>{site.name}</h1>
+      <p class="field">{site.tagline}</p>
+      <p class="school">{site.school} · {site.major}</p>
+      <div class="actions">
+        <a class="btn primary" href="/projects/">探索项目 <Icon name="out" size={18}/></a>
+        <a href="/about/">关于我</a>
       </div>
-    )}
+    </div>
+    <div class="rail">
+      <div class="stepper">
+        <button class="prev" aria-label="上一个轨道节点">‹</button>
+        <button class="next" aria-label="下一个轨道节点"><span>01</span> — 04 <b>›</b></button>
+      </div>
+      <a href="#projects"><Icon name="down"/>向下滚动</a>
+      <button class="sound" aria-pressed="false" aria-label="环境音">
+        <svg viewBox="0 0 32 26" width="30" height="26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          {[3,7,12,6,8,4,1].map((size,i)=><path d={'M'+(2+i*4.5)+' '+(13-size)+'v'+size*2}/>)}
+        </svg><span>声音关</span>
+      </button>
+    </div>
   </section>
+  <dialog aria-labelledby="map">
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <h2 id="map">轨道导航</h2>
+    {stops.map(([label,href,details],i)=>
+      <a class="item" href={href}><span>0{i+1}　{label}<br/><small>{details}</small></span><Icon name="arrow"/></a>)}
+  </dialog>
+  <Sections/>
 </Base>
+<script>
+  const modal = document.querySelector('dialog')!;
+  document.querySelector<HTMLButtonElement>('.sat')!.onclick = () => modal.showModal();
+  modal.addEventListener('click', e=>{
+    if ((e.target as Element).closest('a') || e.target===modal) modal.close();
+  });
+  const pins = document.querySelectorAll<HTMLAnchorElement>('.pin');
+  let current = 0;
+  function step(n:number) {
+    current = (current+n+pins.length)%pins.length;
+    pins.forEach((pin,i) => pin.hidden = current !== i);
+    document.querySelector('.next span')!.textContent = '0'+(current+1);
+  }
+  document.querySelector<HTMLButtonElement>('.prev')!.onclick=()=>step(-1);
+  document.querySelector<HTMLButtonElement>('.next')!.onclick=()=>step(1);
+  // A soft, slowly modulated fifth. No network audio or autoplay.
+  const sound = document.querySelector<HTMLButtonElement>('.sound')!;
+  let ctx:AudioContext|undefined;
+  function stop() {
+    if (ctx) void ctx.close();
+    ctx=undefined;
+    sound.setAttribute('aria-pressed','false');
+    sound.querySelector('span')!.textContent='声音关';
+  }
+  sound.onclick = async () => {
+    if(ctx) return stop();
+    try {
+      const audio = ctx = new AudioContext();
+      await audio.resume();
+      if(ctx!==audio) return;
+      const master = audio.createGain();
+      master.gain.value = 0;
+      master.gain.linearRampToValueAtTime(.044,audio.currentTime+1.4);
+      master.connect(audio.destination);
+      [110,164.81,220.2,277.18,329.63,493.88].forEach((f,i)=>{
+        const tone = audio.createOscillator(), swell = audio.createOscillator();
+        const gain = audio.createGain(), depth = audio.createGain();
+        tone.frequency.value=f;
+        gain.gain.value=.58/(1+i*.5);
+        swell.frequency.value=.045+i*.011;
+        depth.gain.value=gain.gain.value*.86;
+        swell.connect(depth).connect(gain.gain);
+        tone.connect(gain).connect(master);
+        tone.start(); swell.start();
+      });
+      sound.setAttribute('aria-pressed','true');
+      sound.querySelector('span')!.textContent='声音开';
+    } catch { stop(); sound.querySelector('span')!.textContent='音频不可用'; }
+  };
+  window.addEventListener('pagehide',stop);
+</script>
