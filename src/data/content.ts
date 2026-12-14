@@ -19,5 +19,8 @@ export const projects = Object.values(projectModules)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export const posts = Object.values(blogModules)
-  .map((m) => ({ slug: slugOf(m.file), ...m.frontmatter, Content: m.Content }))
-  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  .map((m) => ({
+    slug: slugOf(m.file), ...m.frontmatter, Content: m.Content,
+    date: new Date(m.frontmatter.date).toISOString().slice(0, 10),
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date));

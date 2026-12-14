@@ -1,33 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
 import { posts } from '../../data/content';
 
 export function getStaticPaths() {
-  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+  return posts.map((entry,i) => ({
+    params: { slug: entry.slug },
+    props: { entry, next: posts.length > 1 ? posts[(i + 1) % posts.length] : null },
+  }));
 }
-const { post } = Astro.props;
-const { Content } = post;
 ---
-<Base title={`${post.title} — 马晨彤 / Chac`} description={post.summary}>
-  <section class="detail-head">
-    <a class="back-link u-link" href="/blog/"><span class="arr">←</span> 全部文章</a>
-    <div class="page-kicker rise d1" style="margin-top:28px">
-      <span class="label"><span class="zh">博客</span> — Notes &amp; Essays</span>
-    </div>
-    <h1 class="detail-title rise d2">{post.title}</h1>
-    <div class="detail-meta rise d3">
-      <span class="date">{post.date}</span>
-      <ul class="tags">{post.tags?.map((t: string) => <li>{t}</li>)}</ul>
-    </div>
-    <p class="detail-lede">{post.summary}</p>
-  </section>
-
-  <article class="prose">
-    <Content />
-  </article>
-
-  <div class="detail-foot">
-    <a class="u-link" href="/blog/">← 全部文章</a>
-    <a class="u-link" href="/about/">关于作者 →</a>
-  </div>
-</Base>
+<Article {...Astro.props} blog/>
