@@ -1,0 +1,82 @@
+---
+const { slug } = Astro.props;
+const seq = (n:number) => Array.from({length:n}, (_,i)=>i);
+const wave = seq(103).map(i => [i+39, 71 + 21 * Math.sin(i * Math.PI / 17)]).join(' ');
+const radians = Math.PI / 180;
+const gear = seq(60).map(i => {
+  const r = [35,43,43,35][i % 4];
+  return [r * Math.cos(6*i*radians), r * Math.sin(6*i*radians)];
+}).join(' ');
+---
+<svg class="art" aria-hidden="true" viewBox="0 0 220 150" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.5">
+  <g opacity=".36" stroke-width="1">
+    <circle cx="108" cy="76" r="69" stroke-dasharray="1 5"/>
+    <path d="M6 76H215M108 2V149" stroke-dasharray="9 4 2 4"/>
+    <path d="M21 32h9m-4-5v10m153 86h10m-5-5v10"/>
+  </g>
+  {slug==='signal-generator' ? (
+    <g transform="rotate(-9 110 75)">
+      <path fill="#102f51" d="M23 40 50 21H193L203 29V106L181 122H23Z"/>
+      <path d="M181 43 201 28M35 31H182L193 22M190 42v68M195 39v68" opacity=".7"/>
+      <rect x="19" y="36" width="165" height="88" rx="8" fill="#0c2340"/>
+      <rect x="27" y="44" width="124" height="64" rx="6" fill="#041a34"/>
+      <g opacity=".32" stroke-width=".8">
+        {seq(11).map(i=><path d={'M'+(40+10*i)+' 45v62'}/>)}
+        {seq(6).map(i=><path d={'M28 '+(51+10*i)+'h122'}/>)}
+      </g>
+      <polyline points={wave} stroke-width="3" stroke="#a8ebff" transform="translate(0 5)"/>
+      <path d="M31 115h43m4 0h5m5 0h6m62-69h20m-20 4h20M28 125v5h18v-5m109 0v5h18v-5"/>
+      {[66,90].map(y=><g><circle cx="166" cy={y} r="8"/><path d={'M166 '+y+'l4 -6'}/></g>)}
+      {seq(3).map(i=><circle cx={143+14*i} cy="113" r="3" fill="currentColor"/>)}
+    </g>
+  ) : slug==='parts-scraper' ? (
+    <g transform="rotate(-16 110 75)">
+      <g transform="translate(125 75) scale(1.08 .96)">
+        {seq(6).map(i=><polygon points={gear} transform={'translate('+i*6+' 0)'} fill="#063141"/>)}
+        <circle cx="30" r="29"/><circle cx="30" r="19"/><circle cx="30" r="13"/>
+      </g>
+      <path d="M58 48H128A19 27 0 0 1 128 102H58Z" fill="#062838"/>
+      {seq(6).map(i=><ellipse cx={85+i*8} cy="75" rx="16" ry="27"/>)}
+      <g transform="translate(65 75) scale(1 1.18)">
+        {seq(4).map(i=><polygon points={gear} transform={'translate('+(19-i*6)+' 0)'} fill="#082a37"/>)}
+        <circle r="30"/><circle r="26"/><circle r="15"/><circle r="10"/>
+        {seq(8).map(i=><circle transform={'rotate('+i*45+')'} cx="20" r="2.6"/>)}
+      </g>
+    </g>
+  ) : slug==='ai-learning-pipeline' ? (
+    <g transform="translate(108 79)">
+      {[28,11,-6].map(y=><g transform={'translate(0 '+y+')'}>
+        <path d="M-79 0 0 -36 79 0 79 6 0 42 -79 6Z" fill="#1b2049"/>
+        <path d="M-79 0 0 36 79 0M0 36v6M-65 0 0 -29 65 0 0 29Z"/>
+      </g>)}
+      <path d="M-79 -6v-38m158 38v-38M0 -48v-23" stroke-dasharray="4 4"/>
+      <path d="M-79 -39 0 -75 79 -39 0 -3Z" fill="#30285b" fill-opacity=".85"/>
+      <g transform="translate(0 -39) scale(1.4 .88)" fill="#d7ceff">
+        <path d="M0 -26Q4 -4 25 0Q4 4 0 26Q-5 4 -25 0Q-4 -4 0 -26"/>
+        <path d="M21 -20v14m-7-7h14" stroke-width="3"/>
+      </g>
+    </g>
+  ) : slug==='server-ops' ? (
+    <g transform="rotate(-7 110 75)">
+      {[37,68,99].map(y=><g transform={'translate(0 '+y+')'} fill="#132942">
+        <path d="M30 0l34-22h130v26l-34 22H30ZM30 0h130l34-22M160 0v26"/>
+        {seq(14).map(i=><path d={'M'+(40+5*i)+' 6v14'}/>)}
+        <circle cx="142" cy="13" r="4" fill="currentColor"/>
+      </g>)}
+    </g>
+  ) : slug==='shiguang' ? (
+    <g transform="rotate(11 110 75)">
+      <path d="M42 39Q59 26 77 40H143Q169 26 181 48C213 125 182 143 149 97H71C38 141 8 122 42 39Z" fill="#152241"/>
+      <path d="M62 51v12H50v11h12v12h12V74h12V63H74V51Z"/>
+      {seq(4).map(i=><circle transform={'rotate('+i*90+' 154 68)'} cx="154" cy="55" r="5"/>)}
+      <path d="M100 77h7m6 0h7"/>
+    </g>
+  ) : (
+    <g transform="rotate(-14 110 75)" fill="#0c2138">
+      <rect x="28" y="28" width="164" height="95" rx="7"/>
+      {seq(14).map(i=><g><circle cx={45+i*10} cy="39" r="2"/><circle cx={45+i*10} cy="113" r="2"/></g>)}
+      <rect x="21" y="58" width="37" height="33"/><rect x="83" y="52" width="50" height="46"/>
+      {seq(6).map(i=><path d={'M68 '+(60+i*6)+'h15m50 0h15l10 -8h15'}/>)}
+    </g>
+  )}
+</svg>

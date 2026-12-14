@@ -34,7 +34,8 @@ public/            # 静态文件（favicon 等），放这里的文件以 /文�
 ```markdown
 ---
 title: 项目名
-summary: 一句话简介（显示在卡片上）
+summary: 项目简介
+highlight: 一句话成果或当前进度
 status: 进行中 / 已完成 / 课程设计（如实标注）
 order: 7
 category: 硬件
@@ -63,11 +64,13 @@ tags: [标签]
 
 博客列表按 `date` 倒序，首页自动展示最新 3 篇。
 
-## Chac Orbit 预览版
+## Chac Orbit D2 预览版
 
 两套星球光线素材在 public/orbit-*.webp。卫星菜单、轨道节点以及点击后启动的环境音位于首页。修改首页章节时请同步更新 stops 数组和 Sections.astro。
 
-项目分类取自 Markdown 的 category 字段。首页仍按 order 展示前三项。场景插图仅用于展示。
+首页项目取自 Markdown，按 order 排序并展示前三项。highlight 用于首屏短文案，缺省时使用 summary。分类和进度分别取自 category 和 status。ProjectArt.astro 根据文件名显示主题线稿，线稿只作示意。
+
+首页的实习意向、技术标签和简介由 site.ts 中的 availability、cities、focus、bio 控制。昼夜偏好只保存在本机，与原 D 版分开。
 
 ## 本地开发
 

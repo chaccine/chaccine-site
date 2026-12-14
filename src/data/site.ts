@@ -9,6 +9,9 @@ export const site = {
   grade: '大三在读（2026–2027 学年）',
   direction: '嵌入式系统 + AI 工具链',
   cities: '意向城市：青岛 / 潍坊',
+  availability: '可聊实习机会',
+  focus: ['STM32', 'PCB 设计', 'Python', 'AI Agent'],
+  bio: '我画电路板、写单片机程序，也用 AI 把课程视频和扫描教材整理成可检索的笔记。',
   github: 'https://github.com/chaccine',
   email: 'chaccine@gmail.com',
   intro:

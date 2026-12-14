@@ -28,7 +28,7 @@ const modes = ['night','day'];
     <script is:inline>
       try {
         const root = document.documentElement;
-        const saved = localStorage.getItem('chac-orbit');
+        const saved = localStorage.getItem('chac-orbit-v2');
         if (root.dataset.modes.split(' ').includes(saved)) root.dataset.light = saved;
       } catch {}
     </script>
@@ -45,6 +45,7 @@ const modes = ['night','day'];
           ))}
         </nav>
         <div class="social">
+          {path === '/' && <slot name="audio"/>}
           <a href={site.github} aria-label="GitHub 主页"><span>GitHub</span><Icon name="out" size={18}/><Icon name="github" size={20}/></a>
           <button class="switch" aria-label="切换昼夜" data-cycle>
             {modes.map(mode => <span class={'only-'+mode}><LightIcon mode={mode}/></span>)}
@@ -74,7 +75,7 @@ const modes = ['night','day'];
           b.setAttribute('aria-label', b.title);
           b.onclick = () => apply(next);
         });
-        try { localStorage.setItem('chac-orbit',mode) } catch {}
+        try { localStorage.setItem('chac-orbit-v2',mode) } catch {}
       }
       buttons.forEach(b => b.onclick = () => apply(b.dataset.setLight!));
       apply(root.dataset.light!);

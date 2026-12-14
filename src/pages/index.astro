@@ -5,57 +5,67 @@ import Icon from '../components/Icon.astro';
 import Sections from '../components/Sections.astro';
 import Satellite from '../components/Satellite.astro';
 import '../styles/orbit.css';
+import Projects from '../components/Projects.astro';
+import { projects, posts } from '../data/content';
 const stops = [
-  ['项目','#projects','嵌入式、自动化与 AI'],
-  ['技术栈','#skills','编程、硬件与开发工具'],
-  ['博客','#blog','学习笔记与项目复盘'],
-  ['关于','/about/','个人经历与联系方式']
+  ['项目','#projects', projects.length + ' 个项目 · 硬件与软件实践'],
+  ['技术栈','#skills','嵌入式、PCB、Python 与 AI'],
+  ['博客','#blog',posts[0]?.title ?? '学习笔记与项目复盘'],
+  ['关于','/about/','教育经历、校园活动与联系方式']
 ];
 ---
 <Base>
-  <section class="orbit" aria-label="Chac Orbit">
-    <div class="scene">
-      <img class="scenery night" src="/orbit-night.webp" width="1672" height="941" alt="" fetchpriority="high"/>
-      <img class="scenery day" src="/orbit-day.webp" width="1672" height="941" alt=""/>
-      <div class="stars" aria-hidden="true">{[12,51,22,73,34,42,18,63,6,87,47,9].map((x,i) =>
-        <i style={'left:'+x+'%;top:'+(6+(i*47% (x<35?83:19)))+'%;animation-delay:-'+i*.61+'s'}></i>)}</div>
-      <svg class="arc" viewBox="0 0 1672 941" aria-hidden="true" fill="none" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="path" x1="0" x2="0" y1="0" y2="1">
-            <stop stop-color="#9dc7fb" stop-opacity=".3"/><stop offset="1" stop-color="white" stop-opacity=".84"/>
-          </linearGradient>
-        </defs>
-        <path d="M777 348C484 475 488 526 894 462Q1367 374 1554 276C1718 190 1433 111 1203 137C1059 153 950 217 841 314" stroke="url(#path)" stroke-width="1.1"/>
-      </svg>
-      <button class="sat" aria-label="卫星 · 轨道导航" aria-haspopup="dialog"><Satellite/><span>轨道导航</span></button>
-      <div class="pins" aria-live="polite">
-        {stops.map(([label,href],i) => <a class="pin" href={href} hidden={i!==0}><span/>0{i+1}　{label}</a>)}
-      </div>
-      <button class="sun" data-cycle aria-label="切换昼夜"></button>
-    </div>
-    <div class="pilot">
-      <div class="call">MA CHENTONG　 /　 CHAC</div>
-      <h1>{site.name}</h1>
-      <p class="field">{site.tagline}</p>
-      <p class="school">{site.school} · {site.major}</p>
-      <div class="actions">
-        <a class="btn primary" href="/projects/">探索项目 <Icon name="out" size={18}/></a>
-        <a href="/about/">关于我</a>
-      </div>
-    </div>
-    <div class="rail">
-      <div class="stepper">
-        <button class="prev" aria-label="上一个轨道节点">‹</button>
-        <button class="next" aria-label="下一个轨道节点"><span>01</span> — 04 <b>›</b></button>
-      </div>
-      <a href="#projects"><Icon name="down"/>向下滚动</a>
-      <button class="sound" aria-pressed="false" aria-label="环境音">
-        <svg viewBox="0 0 32 26" width="30" height="26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+  <button slot="audio" class="sound" title="环境音" aria-pressed="false" aria-label="环境音">
+        <svg viewBox="0 0 32 26" width="23" height="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
           {[3,7,12,6,8,4,1].map((size,i)=><path d={'M'+(2+i*4.5)+' '+(13-size)+'v'+size*2}/>)}
         </svg><span>声音关</span>
       </button>
-    </div>
-  </section>
+  <div class="orbit">
+    <section class="hero" aria-label="个人介绍">
+      <div class="pilot">
+        <p class="availability">{site.availability}<span>{site.cities.split('：').at(-1)}</span></p>
+        <h1>{site.name} <span>{site.alias}</span></h1>
+        <p class="field">{site.tagline}</p>
+        <p class="school">{site.school} · {site.major}</p>
+        <p class="statement">{site.bio}</p>
+        <ul class="focus" aria-label="主要技术">{site.focus.map(label=><li>{label}</li>)}</ul>
+        <div class="actions">
+          <a class="btn primary" href="/projects/">查看项目 <Icon name="out" size={18}/></a>
+          <a href="/about/">关于我 <Icon name="arrow" size={18}/></a>
+          <a class="mobile-git" href={site.github} aria-label="GitHub 主页"><Icon name="github" size={22}/></a>
+        </div>
+      </div>
+      <div class="scene">
+        <img class="scenery night" src="/orbit-night.webp" width="1672" height="941" alt="" fetchpriority="high"/>
+      <img class="scenery day" src="/orbit-day.webp" width="1672" height="941" alt=""/>
+      <div class="stars" aria-hidden="true">{[12,51,22,73,34,42,18,63,6,87,47,9].map((x,i) =>
+        <i style={'left:'+x+'%;top:'+(6+(i*47% (x<35?83:19)))+'%;animation-delay:-'+i*.61+'s'}></i>)}</div>
+
+        <svg class="arc" viewBox="0 0 1000 600" aria-hidden="true" fill="none" preserveAspectRatio="none">
+          <path d="M460 224C260 326 290 363 390 358Q750 355 955 170C1030 90 685 16 490 194" stroke="#e4f6ff" opacity=".55" stroke-width=".9"/>
+          <path d="M390 358Q750 355 955 170" stroke="#def7ff" stroke-width="1"/>
+        </svg>
+        <button class="sat" title="打开轨道导航" aria-label="卫星 · 轨道导航" aria-haspopup="dialog"><Satellite/><span>轨道导航</span></button>
+        <button class="sun" data-cycle aria-label="切换昼夜"></button>
+        <div class="pins" aria-label="轨道快捷入口" role="group">
+          {stops.map(([label,href,details],i) => (
+            <a class="pin" href={href} aria-label={label+' · '+details}>
+              <span class="marker"></span>
+              <span class="pin-name"><b>0{i+1}</b>{label}</span>
+              <span class="tip">{details}<Icon name="arrow" size={16}/></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="featured">
+      <div class="heading">
+        <h2 id="featured">精选项目</h2><small>SELECTED WORKS</small>
+        <a href="/projects/">全部项目 <span>{String(projects.length).padStart(2,'0')}</span> <Icon name="arrow" size={17}/></a>
+      </div>
+      <Projects featured/>
+    </section>
+  </div>
   <dialog aria-labelledby="map">
     <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
     <h2 id="map">轨道导航</h2>
@@ -70,15 +80,27 @@ const stops = [
   modal.addEventListener('click', e=>{
     if ((e.target as Element).closest('a') || e.target===modal) modal.close();
   });
+  // Touch previews open on the first tap. The next tap follows the link.
   const pins = document.querySelectorAll<HTMLAnchorElement>('.pin');
-  let current = 0;
-  function step(n:number) {
-    current = (current+n+pins.length)%pins.length;
-    pins.forEach((pin,i) => pin.hidden = current !== i);
-    document.querySelector('.next span')!.textContent = '0'+(current+1);
-  }
-  document.querySelector<HTMLButtonElement>('.prev')!.onclick=()=>step(-1);
-  document.querySelector<HTMLButtonElement>('.next')!.onclick=()=>step(1);
+  const clearPreview = () => pins.forEach(p => p.classList.remove('preview'));
+  pins.forEach(pin => {
+    let touch = false;
+    pin.addEventListener('pointerdown', e => touch = e.pointerType === 'touch' || e.pointerType === 'pen');
+    pin.addEventListener('click', event => {
+      if (touch && event.detail && !pin.classList.contains('preview')) {
+        event.preventDefault();
+        clearPreview();
+        pin.classList.add('preview');
+      } else clearPreview();
+    });
+    pin.addEventListener('blur', clearPreview);
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!(e.target as Element).closest('.pin')) clearPreview();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') clearPreview();
+  });
   // A soft, slowly modulated fifth. No network audio or autoplay.
   const sound = document.querySelector<HTMLButtonElement>('.sound')!;
   let ctx:AudioContext|undefined;

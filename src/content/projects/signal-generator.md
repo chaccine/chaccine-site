@@ -1,5 +1,6 @@
 ---
 title: 多路信号发生器
+highlight: PCB 已迭代，待焊接实测
 summary: 设计四路波形输出电路，计划通过 STM32F407 采样并显示频谱。PCB 已多次迭代，待焊接实测。
 status: 课程设计 · 进行中
 order: 1

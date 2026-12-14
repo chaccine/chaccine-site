@@ -1,5 +1,6 @@
 ---
 title: 零件抓取台
+highlight: 自动生成带图的零件报表
 summary: 把多个汽车品牌的零件目录整理成带图片的 Excel 报表，支持断点续跑和失败重试。
 status: 已交付使用
 order: 2
