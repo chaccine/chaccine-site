@@ -1,37 +1,222 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects } from '../../data/content';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import Status from '../../components/Status.astro';
+import { channels, channelOf } from '../../data/site';
+import { projects, pad } from '../../data/content';
 
-const pad = (n: number) => String(n).padStart(2, '0');
-const statusClass = (s: string) =>
-  /已交付|已完成/.test(s) ? 'status done' : /进行|持续/.test(s) ? 'status live' : 'status';
+const counts = Object.fromEntries(
+  channels.map((ch) => [ch.key, projects.filter((p) => p.category === ch.key).length]),
+);
 ---
-<Base title="项目 — 马晨彤 / Chac">
-  <section class="page-head">
-    <div class="page-kicker rise d1">
-      <span class="label"><span class="zh">项目</span> — Selected Works</span>
+<Base title="项目" description="马晨彤（Chac）的项目列表：硬件设计、自动化工具、AI 工具链与系统运维。状态如实标注。">
+  <section class="page-head graticule">
+    <div class="wrap">
+      <div class="crumbs">
+        <span class="chip c-ch1"><b>01</b> 项目索引</span>
+        <span class="label">TOTAL {projects.length} WORKS</span>
+      </div>
+      <h1>
+        项目
+        <span class="en">Selected Works · Hardware, Automation &amp; AI Tooling</span>
+      </h1>
+      <p class="intro">
+        硬件课程设计、企业自动化工具、本地视觉流水线与个人运维实践。状态如实标注：进行中的写明进行中，概念示意图不冒充实物照片。
+      </p>
     </div>
-    <div class="chapter-head rise d2">
-      <span class="big-no">§</span>
-      <h1>项目</h1>
-      <span class="en">Selected Works<br />2025 — Present</span>
-    </div>
-    <p class="chapter-intro rise d3">
-      硬件、自动化、AI 流水线和个人作品。状态如实标注：进行中的就是进行中。
-    </p>
   </section>
 
-  <section>
-    {projects.map((p, i) => (
-      <a class="project" href={`/projects/${p.slug}/`}>
-        <span class="p-no">{pad(i + 1)}</span>
-        <div>
-          <h3>{p.title}</h3>
-          <p>{p.summary}</p>
-          <ul class="tags">{p.tags?.map((t: string) => <li>{t}</li>)}</ul>
-        </div>
-        <div class="meta"><span class={statusClass(p.status)}>{p.status}</span></div>
-      </a>
-    ))}
+  <section class="wrap list-sec">
+    <div class="filter-bar" role="toolbar" aria-label="按方向筛选项目">
+      <button type="button" class="f-btn active" data-filter="all" aria-pressed="true">
+        <span class="mono">ALL</span> 全部 ({projects.length})
+      </button>
+      {channels.filter((c) => counts[c.key] > 0).map((c) => (
+        <button type="button" class={`f-btn c-${c.id}`} data-filter={c.key} aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span>{c.label}</span>
+          <span class="mono cnt">({counts[c.key]})</span>
+        </button>
+      ))}
+      <span class="mono shown-count" data-count>显示 {projects.length} / {projects.length}</span>
+    </div>
+
+    <div class="proj-grid">
+      {projects.map((p, i) => {
+        const ch = channelOf(p.category);
+        return (
+          <a
+            href={`/projects/${p.slug}/`}
+            class={`proj-card c-${ch.id}`}
+            data-project-card
+            data-category={p.category}
+          >
+            <ProjectVisual cover={p.cover} channelId={ch.id} title={p.title} compact />
+            <div class="body">
+              <div class="meta-row">
+                <span class={`chip c-${ch.id}`}><b>{pad(i + 1)}</b> {ch.label}</span>
+                {p.period && <span class="mono period">{p.period}</span>}
+              </div>
+              <h2>{p.title}</h2>
+              <p class="summary">{p.summary}</p>
+              <div class="foot-row">
+                <Status status={p.status} />
+                <ul class="tags">{p.tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
   </section>
 </Base>
+
+<style>
+  .list-sec {
+    padding-top: clamp(32px, 5vw, 56px);
+  }
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .f-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    background: var(--bg-2);
+    font-size: 13.5px;
+    color: var(--fg-2);
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .f-btn .dot {
+    width: 7px;
+    height: 7px;
+    background: var(--c, var(--fg));
+  }
+  .f-btn .cnt {
+    font-size: 11.5px;
+    color: var(--fg-3);
+  }
+  .f-btn:hover {
+    border-color: var(--c, var(--fg));
+    color: var(--fg);
+  }
+  .f-btn.active {
+    border-color: var(--c, var(--fg));
+    background: var(--panel-2);
+    color: var(--fg);
+  }
+  .shown-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .proj-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    transition: border-color 0.3s var(--ease), transform 0.4s var(--ease);
+  }
+  .proj-card[hidden] {
+    display: none;
+  }
+  .proj-card:hover {
+    border-color: var(--c);
+    transform: translateY(-3px);
+  }
+  .proj-card :global(.proj-visual) {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(20px, 2.4vw, 28px);
+    flex: 1;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .period {
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  h2 {
+    font-size: clamp(21px, 2vw, 26px);
+    line-height: 1.25;
+    font-weight: 700;
+    transition: color 0.25s;
+  }
+  .proj-card:hover h2 {
+    color: var(--c);
+  }
+  .summary {
+    font-size: 15px;
+    color: var(--fg-2);
+    line-height: 1.7;
+  }
+  .foot-row {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 860px) {
+    .proj-grid {
+      grid-template-columns: 1fr;
+    }
+    .shown-count {
+      width: 100%;
+      margin-left: 0;
+      padding-top: 6px;
+    }
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+  const countEl = document.querySelector<HTMLElement>('[data-count]');
+  const total = cards.length;
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter ?? 'all';
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      let shown = 0;
+      cards.forEach((c) => {
+        const match = f === 'all' || c.dataset.category === f;
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = `显示 ${shown} / ${total}`;
+    });
+  });
+</script>

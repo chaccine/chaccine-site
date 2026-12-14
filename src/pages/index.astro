@@ -1,141 +1,423 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, skillGroups } from '../data/site';
-import { projects, posts } from '../data/content';
+import Hero from '../components/Hero.astro';
+import ProjectVisual from '../components/ProjectVisual.astro';
+import Status from '../components/Status.astro';
+import Pinout from '../components/Pinout.astro';
+import { site, channelOf, timeline, nextUp } from '../data/site';
+import { projects, posts, pad } from '../data/content';
 
-const pad = (n: number) => String(n).padStart(2, '0');
-const statusClass = (s: string) =>
-  /已交付|已完成/.test(s) ? 'status done' : /进行|持续/.test(s) ? 'status live' : 'status';
-const featured = projects.slice(0, 3);
-const latest = posts.slice(0, 3);
+const featured = projects.slice(0, 4);
+const latestPosts = posts.slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.alias,
+  url: site.url,
+  sameAs: [site.github],
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: site.school,
+  },
+  description: site.intro,
+};
 ---
-<Base>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-kicker rise d1">
-      <span class="label"><span class="zh">嵌入式</span> × AI — {site.tagline}</span>
-    </div>
-    <div class="hero-name-row">
-      <h1 class="name rise d2">{site.name}
-        <span class="en">Ma Chentong <i>/</i> {site.alias}</span>
-      </h1>
-      <figure class="portrait rise d3">
-        <img src="/avatar.svg" alt="{site.name}的水彩插画头像" width="800" height="800" />
-        <figcaption><span>Fig. 01</span> Portrait — 水彩插画</figcaption>
-      </figure>
-    </div>
-
-    <div class="hero-grid">
-      <div class="rise d3">
-        <p class="lede">在电路与代码之间，学习如何把想法做成真正能运行的东西。</p>
-        <p class="lede-sub">{site.intro}</p>
-        <div class="hero-links">
-          <a class="u-link" href="/projects/">
-            <span class="cap">Projects</span> 看我的项目 <span class="arr">↗</span>
-          </a>
-          <a class="u-link" href={site.github}>
-            <span class="cap">GitHub</span> github.com/chaccine <span class="arr">↗</span>
-          </a>
-          <a class="u-link" href={`mailto:${site.email}`}>
-            <span class="cap">Email</span> {site.email} <span class="arr">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <dl class="dossier rise d4">
-        <div class="row"><dt>学校</dt><dd>{site.school}<br /><span class="en">Qingdao Univ. of Science &amp; Technology</span></dd></div>
-        <div class="row"><dt>专业</dt><dd>{site.major} · {site.grade}</dd></div>
-        <div class="row"><dt>方向</dt><dd>{site.direction}</dd></div>
-        <div class="row"><dt>意向城市</dt><dd>{site.cities.replace('意向城市：', '')}<br /><span class="en">Qingdao · Weifang</span></dd></div>
-        <div class="row"><dt>状态</dt><dd>在读 · 持续做项目中</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- 目录 -->
-  <nav class="contents rise d5" aria-label="本页目录">
-    <a href="#projects"><span class="no">§ 01</span><span class="t">项目</span><span class="s">Selected Works</span></a>
-    <a href="#skills"><span class="no">§ 02</span><span class="t">技能</span><span class="s">Capabilities</span></a>
-    <a href="#blog"><span class="no">§ 03</span><span class="t">博客</span><span class="s">Notes &amp; Essays</span></a>
-    <a href="/about/"><span class="no">§ 04</span><span class="t">关于</span><span class="s">About the Author</span></a>
-  </nav>
+<Base jsonLd={jsonLd}>
+  <Hero />
 
   <!-- §01 精选项目 -->
-  <section class="chapter" id="projects">
-    <div class="chapter-head">
-      <span class="big-no">01</span>
-      <h2>精选项目</h2>
-      <span class="en">Selected Works<br />2025 — Present</span>
+  <section class="section wrap" id="projects">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta">
+        <span class="num">01 / SELECTED WORKS</span>
+        <span class="chip c-ch1"><b>SIGNAL</b> 精选项目</span>
+      </div>
+      <h2>
+        做出来的东西
+        <span class="en">Selected Works · 2025 — Present</span>
+      </h2>
+      <p class="sec-aside">状态如实标注：<br />进行中就是进行中。</p>
     </div>
-    <p class="chapter-intro">
-      硬件、自动化、AI 流水线和个人作品，状态如实标注：已交付的、已完成的、正在进行的、持续迭代的。
-    </p>
-    {featured.map((p, i) => (
-      <a class="project" href={`/projects/${p.slug}/`}>
-        <span class="p-no">{pad(i + 1)}</span>
-        <div>
-          <h3>{p.title}</h3>
-          <p>{p.summary}</p>
-          <ul class="tags">{p.tags?.map((t: string) => <li>{t}</li>)}</ul>
-        </div>
-        <div class="meta"><span class={statusClass(p.status)}>{p.status}</span></div>
+
+    <div class="proj-grid">
+      {featured.map((p, i) => {
+        const ch = channelOf(p.category);
+        return (
+          <a
+            href={`/projects/${p.slug}/`}
+            class:list={['proj-card', `c-${ch.id}`, { wide: i === 0 || i === 3 }]}
+            data-reveal
+            style={`--d:${i}`}
+          >
+            <div class="vis-wrap">
+              <ProjectVisual cover={p.cover} channelId={ch.id} title={p.title} compact />
+            </div>
+            <div class="body">
+              <div class="meta-row">
+                <span class={`chip c-${ch.id}`}><b>{ch.id.toUpperCase()}</b> {ch.label}</span>
+                {p.period && <span class="mono period">{p.period}</span>}
+              </div>
+              <h3>{p.title}</h3>
+              <p class="summary">{p.summary}</p>
+              <div class="foot-row">
+                <Status status={p.status} />
+                <ul class="tags">{p.tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="sec-more" data-reveal>
+      <a class="btn c-ch1" href="/projects/">
+        查看全部 {projects.length} 个项目 <span class="arrow" aria-hidden="true">→</span>
       </a>
-    ))}
-    <p class="chapter-more"><a class="u-link" href="/projects/">全部 {projects.length} 个项目 <span class="arr">→</span></a></p>
+    </div>
   </section>
 
-  <!-- §02 技能 -->
-  <section class="chapter" id="skills">
-    <div class="chapter-head">
-      <span class="big-no">02</span>
-      <h2>技能</h2>
-      <span class="en">Capabilities<br />Tools of the Trade</span>
+  <!-- §02 技术栈（芯片引脚图） -->
+  <section class="section wrap" id="skills">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta">
+        <span class="num">02 / PINOUT</span>
+        <span class="chip c-ch2"><b>GPIO</b> 技术栈</span>
+      </div>
+      <h2>
+        工具与技能引脚
+        <span class="en">Capabilities · Tools &amp; Stack</span>
+      </h2>
+      <p class="sec-aside">按真实熟练度标注：<br />计划中写明计划中。</p>
     </div>
-    <div class="skills">
-      {skillGroups.map((g, i) => (
-        <div class="skill-row">
-          <div class="cat">{g.title}</div>
-          <div class="items">
-            {g.items.map((item, j) => (
-              <>{j > 0 && <span class="sep">·</span>}<b>{item}</b></>
-            ))}
-          </div>
-          <span class="no">/ {pad(i + 1)}</span>
+
+    <div data-reveal><Pinout /></div>
+  </section>
+
+  <!-- §03 最近在做（时序图） -->
+  <section class="section wrap" id="timeline">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta">
+        <span class="num">03 / TIMING LOG</span>
+        <span class="chip c-ch3"><b>CLK</b> 最近在做</span>
+      </div>
+      <h2>
+        近期事件时序
+        <span class="en">Signal Log &amp; What's Next</span>
+      </h2>
+      <p class="sec-aside">只记录真实发生过的节点与公开计划。</p>
+    </div>
+
+    <div class="log-grid" data-reveal>
+      <ol class="timing-list">
+        {timeline.map((item) => {
+          const ch = channelOf(item.lane);
+          return (
+            <li class={`t-row c-${ch.id}`}>
+              <span class="t-date mono">{item.date}</span>
+              <span class="t-lane mono"><b>{ch.id.toUpperCase()}</b></span>
+              {item.href ? (
+                <a class="t-title ulink" href={item.href}>
+                  {item.title} <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <span class="t-title">{item.title}</span>
+              )}
+              <span class:list={['t-state mono', item.state]}>
+                {item.state === 'done' ? 'DONE' : item.state === 'live' ? 'ACTIVE' : 'NEXT'}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
+      <aside class="next-box">
+        <div class="next-head">
+          <span class="label">QUEUE · 待完成</span>
+          <h3>接下来（计划中）</h3>
         </div>
+        <ul class="next-list">
+          {nextUp.map((n, i) => (
+            <li>
+              <span class="mono idx">0{i + 1}</span>
+              <span>{n}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- §04 最新博客 -->
+  <section class="section wrap" id="blog">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta">
+        <span class="num">04 / NOTES</span>
+        <span class="chip c-ch4"><b>LOG</b> 最新博客</span>
+      </div>
+      <h2>
+        笔记与复盘
+        <span class="en">Notes &amp; Essays · Learning in Public</span>
+      </h2>
+      <p class="sec-aside">把折腾的过程<br />写成可追溯的记录。</p>
+    </div>
+
+    <div class="blog-list" data-reveal>
+      {latestPosts.map((post, i) => (
+        <a class="blog-row" href={`/blog/${post.slug}/`}>
+          <span class="mono b-no">{pad(i + 1)}</span>
+          <div class="b-main">
+            <h3>{post.title}</h3>
+            <p>{post.summary}</p>
+            <ul class="tags">{post.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="b-meta mono">
+            <span>{post.date}</span>
+            <span class="mins">约 {post.minutes} 分钟</span>
+          </div>
+        </a>
       ))}
     </div>
-  </section>
 
-  <!-- §03 最新博客 -->
-  <section class="chapter" id="blog">
-    <div class="chapter-head">
-      <span class="big-no">03</span>
-      <h2>最新博客</h2>
-      <span class="en">Notes &amp; Essays<br />Learning in Public</span>
+    <div class="sec-more" data-reveal>
+      <a class="btn c-ch4" href="/blog/">
+        全部文章 <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </div>
-    {latest.length > 0 ? (
-      <>
-        {latest.map((post, i) => (
-          <a class="project" href={`/blog/${post.slug}/`}>
-            <span class="p-no">{pad(i + 1)}</span>
-            <div>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-              <ul class="tags">{post.tags?.map((t: string) => <li>{t}</li>)}</ul>
-            </div>
-            <div class="meta"><span class="date">{post.date}</span></div>
-          </a>
-        ))}
-        <p class="chapter-more"><a class="u-link" href="/blog/">全部文章 <span class="arr">→</span></a></p>
-      </>
-    ) : (
-      <div class="blog-note">
-        <div>
-          <p class="quote">「学到的东西，<em>写下来</em>才算自己的。」</p>
-          <p>博客将记录学习笔记、项目记录和踩坑复盘。文章整理中，敬请期待。</p>
-        </div>
-        <div class="stamp"><span class="big">整理中</span><span class="small">Coming Soon</span></div>
-      </div>
-    )}
   </section>
 </Base>
+
+<style>
+  /* —— 项目卡片网格 —— */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .proj-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    transition: border-color 0.35s var(--ease), transform 0.45s var(--ease);
+  }
+  .proj-card:hover {
+    border-color: var(--c);
+    transform: translateY(-3px);
+  }
+  .proj-card.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+  }
+  .proj-card.wide .vis-wrap :global(.proj-visual) {
+    height: 100%;
+    border: 0;
+    border-right: 1px solid var(--line);
+  }
+  .proj-card:not(.wide) .vis-wrap :global(.proj-visual) {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .proj-card .body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(20px, 2.5vw, 30px);
+    flex: 1;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .period {
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .proj-card h3 {
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.25;
+    font-weight: 700;
+    transition: color 0.25s;
+  }
+  .proj-card:hover h3 {
+    color: var(--c);
+  }
+  .proj-card .summary {
+    font-size: 15px;
+    color: var(--fg-2);
+    line-height: 1.7;
+  }
+  .foot-row {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sec-more {
+    margin-top: 32px;
+  }
+
+  /* —— 时序图 —— */
+  .log-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .timing-list {
+    border-top: 1px solid var(--line-2);
+  }
+  .t-row {
+    display: grid;
+    grid-template-columns: 92px 46px 1fr auto;
+    gap: 12px 16px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .t-date {
+    font-size: 12.5px;
+    color: var(--fg-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .t-lane b {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 10.5px;
+    background: var(--c);
+    color: #0c0d0c;
+    font-weight: 600;
+  }
+  .t-title {
+    font-size: 15.5px;
+    justify-self: start;
+  }
+  .t-state {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--fg-3);
+  }
+  .t-state.live {
+    color: var(--ch1);
+  }
+  .next-box {
+    padding: 24px;
+    background: var(--bg-2);
+    border: 1px solid var(--line-2);
+  }
+  .next-head h3 {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .next-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .next-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--fg-2);
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .next-list .idx {
+    font-size: 12px;
+    color: var(--ch3);
+    padding-top: 2px;
+  }
+
+  /* —— 博客列表 —— */
+  .blog-list {
+    border-top: 1px solid var(--line-2);
+  }
+  .blog-row {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 16px 24px;
+    align-items: start;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.25s;
+  }
+  .blog-row:hover {
+    border-bottom-color: var(--ch4);
+  }
+  .b-no {
+    font-size: 13px;
+    color: var(--fg-3);
+    padding-top: 4px;
+  }
+  .b-main h3 {
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 700;
+    transition: color 0.25s;
+  }
+  .blog-row:hover h3 {
+    color: var(--ch4);
+  }
+  .b-main p {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--fg-2);
+    max-width: 48em;
+  }
+  .b-main .tags {
+    margin-top: 12px;
+  }
+  .b-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 12.5px;
+    color: var(--fg-2);
+    white-space: nowrap;
+  }
+  .b-meta .mins {
+    color: var(--fg-3);
+    font-size: 11.5px;
+  }
+
+  @media (max-width: 960px) {
+    .proj-grid,
+    .proj-card.wide,
+    .log-grid {
+      grid-template-columns: 1fr;
+    }
+    .proj-card.wide .vis-wrap :global(.proj-visual) {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 640px) {
+    .t-row {
+      grid-template-columns: 80px 42px 1fr;
+    }
+    .t-state {
+      display: none;
+    }
+    .blog-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .b-meta {
+      flex-direction: row;
+      gap: 14px;
+      align-items: center;
+    }
+  }
+</style>

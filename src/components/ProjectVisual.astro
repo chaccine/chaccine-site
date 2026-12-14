@@ -1,0 +1,303 @@
+---
+interface Props {
+  cover?: string;
+  channelId: string;
+  title: string;
+  compact?: boolean;
+}
+
+const { cover = 'default', channelId, title, compact = false } = Astro.props;
+const cls = `c-${channelId}`;
+---
+<figure class:list={['proj-visual', 'graticule', cls, { compact }]} aria-label={`${title} 概念示意图`}>
+  <svg viewBox="0 0 640 360" role="img" aria-hidden="true">
+    <defs>
+      <pattern id={`grid-${cover}`} width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(235,232,225,0.06)" stroke-width="1" />
+      </pattern>
+    </defs>
+    <rect width="640" height="360" fill={`url(#grid-${cover})`} />
+
+    {cover === 'signal' && (
+      <g>
+        <!-- IC blocks + 4 waveforms -->
+        <rect x="44" y="64" width="128" height="72" fill="#151716" stroke="rgba(235,232,225,0.28)" stroke-width="1.2" />
+        <text x="60" y="96" fill="#ebe8e1" font-family="monospace" font-size="13">SN74LS00</text>
+        <text x="60" y="116" fill="#74766f" font-family="monospace" font-size="11">QUAD NAND · +5V</text>
+
+        <rect x="44" y="174" width="128" height="72" fill="#151716" stroke="var(--c)" stroke-width="1.4" />
+        <text x="60" y="206" fill="#ebe8e1" font-family="monospace" font-size="13">LM324</text>
+        <text x="60" y="226" fill="var(--c)" font-family="monospace" font-size="11">QUAD OP-AMP</text>
+
+        <path d="M172 100H228M172 210H228M200 100V210" fill="none" stroke="rgba(235,232,225,0.35)" stroke-width="1.2" />
+
+        <!-- 4 traces -->
+        <text x="242" y="72" fill="var(--ch1)" font-family="monospace" font-size="10">SQ</text>
+        <path d="M276 74H306V48H336V74H366V48H396V74H426V48H456V74" fill="none" stroke="var(--ch1)" stroke-width="1.8" />
+
+        <text x="242" y="142" fill="var(--ch2)" font-family="monospace" font-size="10">SIN</text>
+        <path d="M276 138 Q 291 114, 306 138 T 336 138 T 366 138 T 396 138 T 426 138 T 456 138" fill="none" stroke="var(--ch2)" stroke-width="1.8" />
+
+        <text x="242" y="212" fill="var(--ch3)" font-family="monospace" font-size="10">COS</text>
+        <path d="M276 196 Q 291 220, 306 208 T 336 208 T 366 208 T 396 208 T 426 208 T 456 208" fill="none" stroke="var(--ch3)" stroke-width="1.8" />
+
+        <text x="242" y="282" fill="var(--ch4)" font-family="monospace" font-size="10">PLS</text>
+        <path d="M276 286H306V260H314V286H366V260H374V286H426V260H434V286H456" fill="none" stroke="var(--ch4)" stroke-width="1.8" />
+
+        <!-- ADC block -->
+        <path d="M472 165H502" fill="none" stroke="rgba(235,232,225,0.45)" stroke-width="1.2" />
+        <polygon points="502,161 510,165 502,169" fill="rgba(235,232,225,0.45)" />
+        <rect x="512" y="102" width="92" height="126" fill="#151716" stroke="rgba(235,232,225,0.28)" stroke-width="1.2" />
+        <text x="524" y="132" fill="#ebe8e1" font-family="monospace" font-size="12">STM32F407</text>
+        <text x="524" y="152" fill="#74766f" font-family="monospace" font-size="10">3.3V BIAS</text>
+        <text x="524" y="170" fill="var(--c)" font-family="monospace" font-size="10">ADC → FFT</text>
+        <!-- FFT bars -->
+        <rect x="524" y="198" width="6" height="18" fill="var(--c)" />
+        <rect x="536" y="186" width="6" height="30" fill="var(--c)" opacity="0.8" />
+        <rect x="548" y="206" width="6" height="10" fill="var(--c)" opacity="0.6" />
+        <rect x="560" y="192" width="6" height="24" fill="var(--c)" opacity="0.7" />
+        <rect x="572" y="208" width="6" height="8" fill="var(--c)" opacity="0.5" />
+      </g>
+    )}
+
+    {cover === 'scraper' && (
+      <g>
+        <!-- 11 OEM nodes -> Playwright -> Excel -->
+        {[0, 1, 2, 3].map((row) => (
+          <g>
+            <rect x="46" y={62 + row * 62} width="112" height="40" fill="#151716" stroke="rgba(235,232,225,0.24)" stroke-width="1.1" />
+            <text x="58" y={86 + row * 62} fill="#a9aaa4" font-family="monospace" font-size="11">OEM SITE 0{row + 1}</text>
+            <path d={`M158 ${82 + row * 62} H 222 L 246 175`} fill="none" stroke="rgba(235,232,225,0.22)" stroke-width="1.1" />
+          </g>
+        ))}
+
+        <rect x="246" y="122" width="144" height="106" fill="#151716" stroke="var(--c)" stroke-width="1.5" />
+        <text x="262" y="154" fill="#ebe8e1" font-family="monospace" font-size="12">PLAYWRIGHT</text>
+        <text x="262" y="174" fill="var(--c)" font-family="monospace" font-size="10">10s RATE LIMIT</text>
+        <text x="262" y="192" fill="#74766f" font-family="monospace" font-size="10">RESUME · RETRY</text>
+        <text x="262" y="210" fill="#74766f" font-family="monospace" font-size="10">LOCAL 127.0.0.1</text>
+
+        <path d="M390 175H438" fill="none" stroke="var(--c)" stroke-width="1.5" />
+        <polygon points="438,171 446,175 438,179" fill="var(--c)" />
+
+        <!-- Excel grid -->
+        <rect x="448" y="84" width="148" height="182" fill="#151716" stroke="rgba(235,232,225,0.28)" stroke-width="1.2" />
+        <text x="462" y="106" fill="var(--c)" font-family="monospace" font-size="11">OUTPUT.XLSX</text>
+        <line x1="448" y1="118" x2="596" y2="118" stroke="rgba(235,232,225,0.18)" />
+        <line x1="448" y1="168" x2="596" y2="168" stroke="rgba(235,232,225,0.12)" />
+        <line x1="448" y1="218" x2="596" y2="218" stroke="rgba(235,232,225,0.12)" />
+        <line x1="518" y1="118" x2="518" y2="266" stroke="rgba(235,232,225,0.12)" />
+        <rect x="462" y="128" width="42" height="28" fill="none" stroke="var(--c)" stroke-width="1" stroke-dasharray="3 2" />
+        <rect x="462" y="178" width="42" height="28" fill="none" stroke="var(--c)" stroke-width="1" stroke-dasharray="3 2" />
+        <rect x="462" y="228" width="42" height="28" fill="none" stroke="var(--c)" stroke-width="1" stroke-dasharray="3 2" />
+        <line x1="530" y1="138" x2="582" y2="138" stroke="rgba(235,232,225,0.45)" stroke-width="2" />
+        <line x1="530" y1="188" x2="574" y2="188" stroke="rgba(235,232,225,0.45)" stroke-width="2" />
+        <line x1="530" y1="238" x2="580" y2="238" stroke="rgba(235,232,225,0.45)" stroke-width="2" />
+      </g>
+    )}
+
+    {cover === 'practice' && (
+      <g>
+        <!-- PCB outline -->
+        <rect x="110" y="68" width="320" height="224" fill="#151716" stroke="var(--c)" stroke-width="1.5" />
+        <circle cx="126" cy="84" r="5" fill="none" stroke="rgba(235,232,225,0.35)" stroke-width="1.2" />
+        <circle cx="414" cy="84" r="5" fill="none" stroke="rgba(235,232,225,0.35)" stroke-width="1.2" />
+        <circle cx="126" cy="276" r="5" fill="none" stroke="rgba(235,232,225,0.35)" stroke-width="1.2" />
+        <circle cx="414" cy="276" r="5" fill="none" stroke="rgba(235,232,225,0.35)" stroke-width="1.2" />
+
+        <!-- MCU package -->
+        <rect x="215" y="130" width="110" height="100" fill="#1b1d1c" stroke="#ebe8e1" stroke-width="1.3" />
+        <circle cx="229" cy="144" r="3" fill="var(--c)" />
+        <text x="242" y="184" fill="#ebe8e1" font-family="monospace" font-size="13">MCU</text>
+
+        <!-- PCB traces & solder pads -->
+        {[0, 1, 2, 3].map((k) => (
+          <g>
+            <path d={`M215 ${148 + k * 20} H165 L145 ${128 + k * 28}`} fill="none" stroke="var(--c)" stroke-width="1.3" opacity="0.8" />
+            <circle cx="145" cy={128 + k * 28} r="4.5" fill="#0c0d0c" stroke="var(--c)" stroke-width="1.6" />
+            <path d={`M325 ${148 + k * 20} H375`} fill="none" stroke="rgba(235,232,225,0.38)" stroke-width="1.2" />
+            <circle cx="380" cy={148 + k * 20} r="4" fill="#0c0d0c" stroke="#ebe8e1" stroke-width="1.3" />
+          </g>
+        ))}
+
+        <!-- Bluetooth wireless arcs -->
+        <path d="M474 148 A 36 36 0 0 1 474 212" fill="none" stroke="var(--c)" stroke-width="1.6" />
+        <path d="M494 130 A 58 58 0 0 1 494 230" fill="none" stroke="var(--c)" stroke-width="1.4" opacity="0.7" />
+        <path d="M514 112 A 80 80 0 0 1 514 248" fill="none" stroke="var(--c)" stroke-width="1.2" opacity="0.4" />
+        <text x="458" y="270" fill="var(--c)" font-family="monospace" font-size="11">BLE LINK</text>
+      </g>
+    )}
+
+    {cover === 'matting' && (
+      <g>
+        <!-- Stage 1 & 2 pipeline -->
+        <rect x="44" y="112" width="118" height="136" fill="#151716" stroke="rgba(235,232,225,0.28)" stroke-width="1.2" />
+        <text x="58" y="140" fill="#ebe8e1" font-family="monospace" font-size="11">INPUT JPG</text>
+        <text x="58" y="160" fill="#74766f" font-family="monospace" font-size="10">6000 × 4000</text>
+        <circle cx="103" cy="202" r="24" fill="none" stroke="rgba(235,232,225,0.4)" stroke-width="1.5" />
+        <circle cx="103" cy="202" r="10" fill="none" stroke="rgba(235,232,225,0.4)" stroke-width="1.2" />
+
+        <path d="M162 180H194" fill="none" stroke="var(--c)" stroke-width="1.4" />
+
+        <rect x="196" y="96" width="148" height="168" fill="#151716" stroke="var(--c)" stroke-width="1.5" />
+        <text x="212" y="126" fill="var(--c)" font-family="monospace" font-size="11">BIREFNET GPU</text>
+        <text x="212" y="148" fill="#ebe8e1" font-family="monospace" font-size="11">+ EDGE4 REFINER</text>
+        <line x1="212" y1="164" x2="328" y2="164" stroke="rgba(235,232,225,0.14)" />
+        <text x="212" y="186" fill="#a9aaa4" font-family="monospace" font-size="10">IoU ≥ 0.99998</text>
+        <text x="212" y="206" fill="#a9aaa4" font-family="monospace" font-size="10">COARSE ~1.0s</text>
+        <text x="212" y="226" fill="#a9aaa4" font-family="monospace" font-size="10">INNER ΔRGB = 0</text>
+        <text x="212" y="246" fill="#74766f" font-family="monospace" font-size="10">CUDA 8GB VRAM</text>
+
+        <path d="M344 180H382" fill="none" stroke="var(--c)" stroke-width="1.4" />
+
+        <!-- Stacked alpha & defringe output -->
+        <rect x="394" y="84" width="176" height="132" fill="#151716" stroke="rgba(235,232,225,0.28)" stroke-width="1.2" />
+        <text x="410" y="110" fill="#ebe8e1" font-family="monospace" font-size="11">ALPHA_ONLY.PNG</text>
+        <rect x="422" y="112" width="176" height="132" fill="#1b1d1c" stroke="var(--c)" stroke-width="1.4" />
+        <text x="438" y="142" fill="var(--c)" font-family="monospace" font-size="11">DEFRINGE.PNG</text>
+        <circle cx="510" cy="192" r="24" fill="none" stroke="var(--c)" stroke-width="2" />
+        <circle cx="510" cy="192" r="10" fill="#0c0d0c" stroke="rgba(235,232,225,0.5)" stroke-width="1.2" />
+      </g>
+    )}
+
+    {cover === 'learning' && (
+      <g>
+        <!-- Audio wave + PDF -> SenseVoice/MinerU -> Markdown -->
+        <rect x="48" y="76" width="142" height="82" fill="#151716" stroke="rgba(235,232,225,0.28)" stroke-width="1.2" />
+        <text x="64" y="102" fill="#ebe8e1" font-family="monospace" font-size="11">AUDIO STREAM</text>
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+          <line x1={68 + i * 12} y1={134 - ((i % 3) + 1) * 7} x2={68 + i * 12} y2={134 + ((i % 3) + 1) * 7} stroke="var(--c)" stroke-width="2.2" />
+        ))}
+
+        <rect x="48" y="198" width="142" height="82" fill="#151716" stroke="rgba(235,232,225,0.28)" stroke-width="1.2" />
+        <text x="64" y="224" fill="#ebe8e1" font-family="monospace" font-size="11">SCAN PDF 247P</text>
+        <line x1="64" y1="242" x2="156" y2="242" stroke="rgba(235,232,225,0.35)" stroke-width="1.5" />
+        <line x1="64" y1="254" x2="140" y2="254" stroke="rgba(235,232,225,0.2)" stroke-width="1.5" />
+        <line x1="64" y1="266" x2="168" y2="266" stroke="rgba(235,232,225,0.2)" stroke-width="1.5" />
+
+        <path d="M190 117H250M190 239H250" fill="none" stroke="var(--c)" stroke-width="1.4" />
+        <rect x="250" y="92" width="140" height="60" fill="#151716" stroke="var(--c)" stroke-width="1.4" />
+        <text x="266" y="118" fill="var(--c)" font-family="monospace" font-size="11">SENSEVOICE</text>
+        <text x="266" y="136" fill="#74766f" font-family="monospace" font-size="10">ECS · 1.7GB RAM</text>
+
+        <rect x="250" y="208" width="140" height="60" fill="#151716" stroke="var(--c)" stroke-width="1.4" />
+        <text x="266" y="234" fill="var(--c)" font-family="monospace" font-size="11">MINERU VLM</text>
+        <text x="266" y="252" fill="#74766f" font-family="monospace" font-size="10">2 BATCHES · 271s</text>
+
+        <path d="M390 122H420L446 180M390 238H420L446 180" fill="none" stroke="rgba(235,232,225,0.35)" stroke-width="1.3" />
+        <rect x="448" y="98" width="144" height="164" fill="#151716" stroke="#ebe8e1" stroke-width="1.3" />
+        <text x="464" y="128" fill="var(--c)" font-family="monospace" font-size="12"># NOTES.MD</text>
+        <text x="464" y="154" fill="#a9aaa4" font-family="monospace" font-size="10">## CHAPTER 01</text>
+        <text x="464" y="176" fill="#74766f" font-family="monospace" font-size="10">- STRUCTURED</text>
+        <text x="464" y="196" fill="#74766f" font-family="monospace" font-size="10">- SEARCHABLE</text>
+        <text x="464" y="216" fill="#74766f" font-family="monospace" font-size="10">- NOTION ARCHIVE</text>
+      </g>
+    )}
+
+    {cover === 'server' && (
+      <g>
+        <!-- Dual nodes + guard -->
+        <rect x="54" y="74" width="220" height="96" fill="#151716" stroke="rgba(235,232,225,0.35)" stroke-width="1.3" />
+        <circle cx="76" cy="96" r="4" fill="var(--ch2)" />
+        <text x="90" y="100" fill="#ebe8e1" font-family="monospace" font-size="12">NODE 01 · ALIYUN ECS</text>
+        <text x="74" y="126" fill="#74766f" font-family="monospace" font-size="10">UBUNTU 24.04 · 2C 1.7G</text>
+        <text x="74" y="146" fill="#a9aaa4" font-family="monospace" font-size="10">PM2 · SYSTEMD · SSH KEY</text>
+
+        <rect x="54" y="196" width="220" height="96" fill="#151716" stroke="rgba(235,232,225,0.35)" stroke-width="1.3" />
+        <circle cx="76" cy="218" r="4" fill="var(--ch2)" />
+        <text x="90" y="222" fill="#ebe8e1" font-family="monospace" font-size="12">NODE 02 · AZURE VM</text>
+        <text x="74" y="248" fill="#74766f" font-family="monospace" font-size="10">1GB RAM + SWAP + BBR</text>
+        <text x="74" y="268" fill="#a9aaa4" font-family="monospace" font-size="10">FAIL2BAN · 11/11 BLOCKED</text>
+
+        <path d="M274 122H346V180M274 244H346V180" fill="none" stroke="var(--c)" stroke-width="1.4" />
+
+        <rect x="366" y="102" width="220" height="156" fill="#151716" stroke="var(--c)" stroke-width="1.4" />
+        <text x="386" y="132" fill="var(--c)" font-family="monospace" font-size="12">TRAFFIC GUARD</text>
+        <text x="386" y="156" fill="#a9aaa4" font-family="monospace" font-size="10">CRON OUTBOUND METER</text>
+        <rect x="386" y="176" width="180" height="16" fill="#0c0d0c" stroke="rgba(235,232,225,0.28)" />
+        <rect x="388" y="178" width="112" height="12" fill="var(--ch2)" />
+        <text x="386" y="218" fill="#74766f" font-family="monospace" font-size="10">AUTO STOP AT THRESHOLD</text>
+        <text x="386" y="238" fill="#74766f" font-family="monospace" font-size="10">ZERO SURPRISE BILLING</text>
+      </g>
+    )}
+
+    {cover === 'webtoys' && (
+      <g>
+        <!-- 4 mini instrument panes -->
+        <rect x="64" y="54" width="244" height="118" fill="#151716" stroke="rgba(235,232,225,0.26)" />
+        <text x="78" y="76" fill="var(--ch1)" font-family="monospace" font-size="10">SHIBOQI · LISSAJOUS</text>
+        <ellipse cx="186" cy="122" rx="46" ry="26" transform="rotate(-18 186 122)" fill="none" stroke="var(--ch1)" stroke-width="1.6" />
+
+        <rect x="332" y="54" width="244" height="118" fill="#151716" stroke="rgba(235,232,225,0.26)" />
+        <text x="346" y="76" fill="var(--ch2)" font-family="monospace" font-size="10">GONGJU · RESISTOR</text>
+        <line x1="362" y1="122" x2="546" y2="122" stroke="#74766f" stroke-width="2" />
+        <rect x="404" y="108" width="100" height="28" rx="4" fill="#2a261e" stroke="#ebe8e1" stroke-width="1.2" />
+        <rect x="418" y="109" width="8" height="26" fill="var(--ch3)" />
+        <rect x="436" y="109" width="8" height="26" fill="var(--ch1)" />
+        <rect x="454" y="109" width="8" height="26" fill="var(--ch2)" />
+        <rect x="480" y="109" width="8" height="26" fill="#d4a024" />
+
+        <rect x="64" y="190" width="244" height="118" fill="#151716" stroke="rgba(235,232,225,0.26)" />
+        <text x="78" y="212" fill="var(--ch4)" font-family="monospace" font-size="10">LUOJI · LOGIC GATE</text>
+        <path d="M126 244H158M126 274H158M158 234H188A24 25 0 0 1 188 284H158ZM212 259H248" fill="none" stroke="var(--ch4)" stroke-width="1.8" />
+
+        <rect x="332" y="190" width="244" height="118" fill="#151716" stroke="rgba(235,232,225,0.26)" />
+        <text x="346" y="212" fill="var(--ch3)" font-family="monospace" font-size="10">HANJIE · SOLDER PAD</text>
+        <circle cx="424" cy="258" r="14" fill="none" stroke="var(--ch3)" stroke-width="3" />
+        <circle cx="424" cy="258" r="4" fill="#ebe8e1" />
+        <circle cx="484" cy="258" r="14" fill="none" stroke="var(--ch3)" stroke-width="3" />
+        <circle cx="484" cy="258" r="4" fill="#ebe8e1" />
+      </g>
+    )}
+
+    {cover === 'shiguang' && (
+      <g>
+        <!-- Rhythm tracks + beat markers -->
+        {[0, 1, 2, 3].map((lane) => (
+          <line x1="60" y1={96 + lane * 44} x2="580" y2={96 + lane * 44} stroke="rgba(235,232,225,0.18)" stroke-width="1" />
+        ))}
+        <line x1="150" y1="68" x2="150" y2="262" stroke="var(--ch1)" stroke-width="2" />
+        <rect x="190" y="84" width="28" height="22" fill="var(--c)" />
+        <rect x="278" y="128" width="28" height="22" fill="var(--ch2)" />
+        <rect x="346" y="172" width="54" height="22" fill="var(--ch3)" />
+        <rect x="440" y="84" width="28" height="22" fill="var(--c)" />
+        <rect x="498" y="216" width="28" height="22" fill="var(--ch4)" />
+        <text x="60" y="294" fill="var(--c)" font-family="monospace" font-size="11">LOCAL AUDIO FILE · BPM SYNC · ZERO SERVER UPLOAD</text>
+      </g>
+    )}
+
+    {!['signal', 'scraper', 'practice', 'matting', 'learning', 'server', 'webtoys', 'shiguang'].includes(cover) && (
+      <path d="M40 180H180L210 110L240 250L270 150L300 180H600" fill="none" stroke="var(--c)" stroke-width="2" />
+    )}
+  </svg>
+  <figcaption class="vis-cap mono">SCHEMATIC · 概念示意</figcaption>
+</figure>
+
+<style>
+  .proj-visual {
+    position: relative;
+    background: var(--bg-2);
+    border: 1px solid var(--line-2);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+  .proj-visual.compact {
+    aspect-ratio: 16 / 9;
+  }
+  .proj-visual svg {
+    width: 100%;
+    height: 100%;
+  }
+  .vis-cap {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    padding: 2px 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--fg-3);
+    background: rgba(12, 13, 12, 0.85);
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+</style>

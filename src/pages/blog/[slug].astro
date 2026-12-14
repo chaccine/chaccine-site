@@ -1,33 +1,231 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { posts } from '../../data/content';
+import { site } from '../../data/site';
+import { posts, neighbors } from '../../data/content';
 
 export function getStaticPaths() {
-  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+  return posts.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { post: p, ...neighbors(posts, i) },
+  }));
 }
-const { post } = Astro.props;
+
+const { post, prev, next } = Astro.props;
 const { Content } = post;
+const toc = post.headings.filter((h) => h.depth <= 3);
+const hasToc = toc.length >= 2;
+const multi = posts.length > 1;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.summary,
+  datePublished: post.date,
+  author: { '@type': 'Person', name: site.name, alternateName: site.alias, url: site.url },
+  mainEntityOfPage: new URL(`/blog/${post.slug}/`, Astro.site).toString(),
+  keywords: post.tags.join(', '),
+  inLanguage: 'zh-CN',
+};
 ---
-<Base title={`${post.title} — 马晨彤 / Chac`} description={post.summary}>
-  <section class="detail-head">
-    <a class="back-link u-link" href="/blog/"><span class="arr">←</span> 全部文章</a>
-    <div class="page-kicker rise d1" style="margin-top:28px">
-      <span class="label"><span class="zh">博客</span> — Notes &amp; Essays</span>
-    </div>
-    <h1 class="detail-title rise d2">{post.title}</h1>
-    <div class="detail-meta rise d3">
-      <span class="date">{post.date}</span>
-      <ul class="tags">{post.tags?.map((t: string) => <li>{t}</li>)}</ul>
-    </div>
-    <p class="detail-lede">{post.summary}</p>
-  </section>
+<Base title={post.title} description={post.summary} type="article" published={post.date} jsonLd={jsonLd}>
+  <article class="post" style="--accent: var(--ch2)">
+    <header class="p-head wrap">
+      <a class="back mono" href="/blog/"><span class="arrow" aria-hidden="true">←</span> 全部文章</a>
+      <div class="p-meta mono">
+        <time datetime={post.date}>{post.date}</time>
+        <span>约 {post.minutes} 分钟阅读</span>
+        <ul class="tags">{post.tags.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <h1>{post.title}</h1>
+      <p class="lede">{post.summary}</p>
+    </header>
 
-  <article class="prose">
-    <Content />
+    <div class:list={['wrap p-body', { 'has-toc': hasToc }]}>
+      {hasToc && (
+        <nav class="toc" aria-label="文章目录">
+          <span class="label">目录 · Contents</span>
+          <ol>
+            {toc.map((h) => (
+              <li class={`d${h.depth}`}><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="wrap pn" aria-label="文章导航">
+      {multi ? (
+        <>
+          <a class="pn-item" href={`/blog/${prev.slug}/`}>
+            <span class="label">← 上一篇</span>
+            <span class="t">{prev.title}</span>
+          </a>
+          <a class="pn-item next" href={`/blog/${next.slug}/`}>
+            <span class="label">下一篇 →</span>
+            <span class="t">{next.title}</span>
+          </a>
+        </>
+      ) : (
+        <>
+          <a class="pn-item" href="/blog/">
+            <span class="label">← 返回</span>
+            <span class="t">全部文章</span>
+          </a>
+          <a class="pn-item next" href="/about/">
+            <span class="label">作者 →</span>
+            <span class="t">关于我</span>
+          </a>
+        </>
+      )}
+    </nav>
   </article>
-
-  <div class="detail-foot">
-    <a class="u-link" href="/blog/">← 全部文章</a>
-    <a class="u-link" href="/about/">关于作者 →</a>
-  </div>
 </Base>
+
+<style>
+  .p-head {
+    padding-top: calc(var(--header-h) + clamp(40px, 7vw, 96px));
+    padding-bottom: clamp(36px, 5vw, 56px);
+  }
+  .back {
+    display: inline-flex;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--fg-2);
+  }
+  .back:hover {
+    color: var(--fg);
+  }
+  .p-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+    margin-top: clamp(28px, 4vw, 48px);
+    font-size: 12.5px;
+    color: var(--fg-2);
+  }
+  h1 {
+    margin-top: 20px;
+    max-width: 16em;
+    font-size: clamp(36px, 5.6vw, 76px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .lede {
+    margin-top: 22px;
+    max-width: 38em;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--fg-2);
+  }
+  .p-body {
+    padding-top: clamp(36px, 5vw, 56px);
+    border-top: 1px solid var(--line);
+  }
+  .p-body.has-toc {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 56px;
+  }
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    align-self: start;
+    padding-top: 14px;
+    border-top: 1px solid var(--ch2);
+  }
+  .toc ol {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toc a {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--fg-3);
+    transition: color 0.2s, transform 0.3s var(--ease);
+  }
+  .toc .d3 a {
+    padding-left: 12px;
+    font-size: 12.5px;
+  }
+  .toc a:hover,
+  .toc a.on {
+    color: var(--fg);
+  }
+  .toc a.on {
+    transform: translateX(4px);
+    color: var(--ch2);
+  }
+  .p-body .prose > h2:first-child {
+    margin-top: 0;
+  }
+  .pn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: clamp(72px, 10vw, 120px);
+  }
+  .pn-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line-2);
+    transition: border-color 0.3s;
+  }
+  .pn-item.next {
+    text-align: right;
+  }
+  .pn-item .t {
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 700;
+    transition: color 0.25s;
+  }
+  .pn-item:hover {
+    border-top-color: var(--ch2);
+  }
+  .pn-item:hover .t {
+    color: var(--ch2);
+  }
+  @media (max-width: 960px) {
+    .p-body.has-toc {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .toc {
+      position: static;
+    }
+  }
+</style>
+
+<script>
+  // 目录高亮当前章节
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc]');
+  if (links.length && 'IntersectionObserver' in window) {
+    const map = new Map<string, HTMLAnchorElement>();
+    links.forEach((a) => map.set(a.dataset.toc!, a));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            links.forEach((a) => a.classList.remove('on'));
+            map.get(e.target.id)?.classList.add('on');
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    map.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+</script>

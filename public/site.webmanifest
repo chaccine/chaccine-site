@@ -1,0 +1,12 @@
+{
+  "name": "chaccine.dev — 马晨彤 / Chac",
+  "short_name": "chaccine",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0d0c",
+  "theme_color": "#0c0d0c",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

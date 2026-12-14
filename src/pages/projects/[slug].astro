@@ -1,35 +1,231 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects } from '../../data/content';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import Status from '../../components/Status.astro';
+import { channelOf } from '../../data/site';
+import { projects, neighbors, pad } from '../../data/content';
 
 export function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { project: p, index: i, ...neighbors(projects, i) },
+  }));
 }
-const { project } = Astro.props;
+
+const { project, index, prev, next } = Astro.props;
 const { Content } = project;
-const statusClass = (s: string) =>
-  /已交付|已完成/.test(s) ? 'status done' : /进行|持续/.test(s) ? 'status live' : 'status';
+const ch = channelOf(project.category);
+const prevCh = channelOf(prev.category);
+const nextCh = channelOf(next.category);
 ---
-<Base title={`${project.title} — 马晨彤 / Chac`} description={project.summary}>
-  <section class="detail-head">
-    <a class="back-link u-link" href="/projects/"><span class="arr">←</span> 全部项目</a>
-    <div class="page-kicker rise d1" style="margin-top:28px">
-      <span class="label"><span class="zh">项目</span> — Selected Works</span>
-    </div>
-    <h1 class="detail-title rise d2">{project.title}</h1>
-    <div class="detail-meta rise d3">
-      <span class={statusClass(project.status)}>{project.status}</span>
-      <ul class="tags">{project.tags?.map((t: string) => <li>{t}</li>)}</ul>
-    </div>
-    <p class="detail-lede">{project.summary}</p>
-  </section>
+<Base title={project.title} description={project.summary} type="article">
+  <article class={`detail c-${ch.id}`} style={`--accent: var(--${ch.id})`}>
+    <header class="d-head wrap">
+      <a class="back mono" href="/projects/"><span class="arrow" aria-hidden="true">←</span> 全部项目</a>
+      <div class="d-meta-top">
+        <span class={`chip c-${ch.id}`}><b>{ch.id.toUpperCase()}</b> {ch.label}</span>
+        <span class="label">Project {pad(index + 1)} / {pad(projects.length)}</span>
+      </div>
+      <h1>{project.title}</h1>
+      <p class="lede">{project.summary}</p>
 
-  <article class="prose">
-    <Content />
+      <dl class="spec">
+        <div><dt class="label">状态</dt><dd><Status status={project.status} /></dd></div>
+        {project.period && <div><dt class="label">时间</dt><dd>{project.period}</dd></div>}
+        {project.role && <div><dt class="label">我的角色</dt><dd>{project.role}</dd></div>}
+        {project.ai && <div class="wide-cell"><dt class="label">AI 协作说明</dt><dd>{project.ai}</dd></div>}
+        {project.links && project.links.length > 0 && (
+          <div class="wide-cell">
+            <dt class="label">链接</dt>
+            <dd class="links">
+              {project.links.map((l) => (
+                <a class="ulink" href={l.href} target="_blank" rel="noopener">{l.label} <span class="arrow ne" aria-hidden="true">↗</span></a>
+              ))}
+            </dd>
+          </div>
+        )}
+        <div class="wide-cell"><dt class="label">技术标签</dt><dd><ul class="tags">{project.tags.map((t) => <li>{t}</li>)}</ul></dd></div>
+      </dl>
+    </header>
+
+    <div class="wrap d-visual">
+      <ProjectVisual cover={project.cover} channelId={ch.id} title={project.title} />
+    </div>
+
+    <div class="wrap d-body">
+      <aside class="d-side">
+        <span class="label">Notes</span>
+        <p>本页图示为根据项目内容绘制的结构示意，不是实物照片或产品截图。</p>
+      </aside>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="wrap pn" aria-label="项目导航">
+      <a class={`pn-item c-${prevCh.id}`} href={`/projects/${prev.slug}/`}>
+        <span class="label">← 上一个项目</span>
+        <span class="t">{prev.title}</span>
+        <span class={`chip c-${prevCh.id}`}><b>{prevCh.id.toUpperCase()}</b> {prevCh.label}</span>
+      </a>
+      <a class={`pn-item next c-${nextCh.id}`} href={`/projects/${next.slug}/`}>
+        <span class="label">下一个项目 →</span>
+        <span class="t">{next.title}</span>
+        <span class={`chip c-${nextCh.id}`}><b>{nextCh.id.toUpperCase()}</b> {nextCh.label}</span>
+      </a>
+    </nav>
   </article>
-
-  <div class="detail-foot">
-    <a class="u-link" href="/projects/">← 全部项目</a>
-    <a class="u-link" href="/about/">关于作者 →</a>
-  </div>
 </Base>
+
+<style>
+  .d-head {
+    padding-top: calc(var(--header-h) + clamp(40px, 7vw, 96px));
+  }
+  .back {
+    display: inline-flex;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--fg-2);
+    transition: color 0.2s;
+  }
+  .back:hover {
+    color: var(--fg);
+  }
+  .back:hover .arrow {
+    transform: translateX(-4px);
+  }
+  .d-meta-top {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: clamp(28px, 4vw, 48px);
+  }
+  h1 {
+    margin-top: 20px;
+    font-size: clamp(42px, 7.4vw, 104px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .lede {
+    margin-top: 24px;
+    max-width: 38em;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.7;
+    color: var(--fg-2);
+  }
+  .spec {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(36px, 5vw, 56px);
+    border-top: 1px solid var(--line-2);
+  }
+  .spec > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .spec .wide-cell {
+    grid-column: 1 / -1;
+  }
+  .spec dd {
+    font-size: 15px;
+    color: var(--fg);
+  }
+  .spec .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+  .d-visual {
+    margin-top: clamp(40px, 6vw, 72px);
+  }
+  .d-visual :global(.proj-visual) {
+    aspect-ratio: 16 / 7;
+  }
+  .d-body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+  .d-side {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    align-self: start;
+    padding-top: 14px;
+    border-top: 1px solid var(--accent);
+  }
+  .d-side p {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--fg-3);
+  }
+  .d-body .prose > :first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .d-body .prose > h2:first-child::before {
+    display: none;
+  }
+  .pn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: clamp(72px, 10vw, 140px);
+  }
+  .pn-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line-2);
+    transition: border-color 0.3s;
+  }
+  .pn-item.next {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .pn-item .t {
+    font-size: clamp(22px, 2.6vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    transition: color 0.25s;
+  }
+  .pn-item:hover {
+    border-top-color: var(--c);
+  }
+  .pn-item:hover .t {
+    color: var(--c);
+  }
+  @media (max-width: 860px) {
+    .spec {
+      grid-template-columns: 1fr;
+    }
+    .d-body {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .d-side {
+      position: static;
+    }
+    .d-visual :global(.proj-visual) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (max-width: 560px) {
+    .pn {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .pn-item.next {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+</style>

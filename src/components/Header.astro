@@ -1,0 +1,329 @@
+---
+import Mark from './Mark.astro';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/projects/', label: '项目', en: 'Work', c: 'ch1' },
+  { href: '/blog/', label: '博客', en: 'Notes', c: 'ch2' },
+  { href: '/about/', label: '关于', en: 'About', c: 'ch3' },
+];
+const isActive = (href: string) => path.startsWith(href);
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="chaccine.dev 首页">
+      <Mark />
+      <span class="word wide">chac<span class="dot">cine.dev</span></span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <ul>
+        {links.map((l, i) => (
+          <li>
+            <a href={l.href} class:list={[`c-${l.c}`, { active: isActive(l.href) }]} aria-current={isActive(l.href) ? 'page' : undefined}>
+              <span class="i mono">0{i + 1}</span>{l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="avail" href={`mailto:${site.email}`}>
+      <span class="blip" aria-hidden="true"></span>
+      <span>实习求职中</span>
+    </a>
+
+    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <span class="t-open">MENU</span><span class="t-close">CLOSE</span>
+      <span class="bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="/" class="c-ref"><span class="i mono">00</span>首页<span class="en mono">Index</span></a></li>
+        {links.map((l, i) => (
+          <li><a href={l.href} class={`c-${l.c}`} aria-current={isActive(l.href) ? 'page' : undefined}><span class="i mono">0{i + 1}</span>{l.label}<span class="en mono">{l.en}</span></a></li>
+        ))}
+      </ul>
+      <div class="mm-foot mono">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.github} rel="me noopener" target="_blank">github.com/{site.githubHandle} ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    transition: background-color 0.35s, border-color 0.35s, transform 0.45s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.scrolled {
+    background: rgba(12, 13, 12, 0.92);
+    border-bottom-color: var(--line);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .site-header.scrolled {
+      background: rgba(12, 13, 12, 0.78);
+      backdrop-filter: blur(10px) saturate(1.1);
+    }
+  }
+  .site-header.hide {
+    transform: translateY(-100%);
+  }
+  .bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--fg);
+    margin-right: auto;
+  }
+  .brand :global(.mark path) {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.8s var(--ease);
+  }
+  .brand:hover :global(.mark path) {
+    animation: mark-redraw 0.9s var(--ease);
+  }
+  @keyframes mark-redraw {
+    from { stroke-dashoffset: 48; }
+    to { stroke-dashoffset: 0; }
+  }
+  .word {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .word .dot {
+    color: var(--fg-3);
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .brand:hover .dot {
+    color: var(--fg-2);
+  }
+  .nav ul {
+    display: flex;
+    gap: 6px;
+  }
+  .nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 8px 12px;
+    font-size: 15px;
+    color: var(--fg-2);
+    transition: color 0.2s;
+  }
+  .nav a .i {
+    font-size: 10.5px;
+    color: var(--fg-3);
+    transition: color 0.2s;
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 2px;
+    background: var(--c);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .nav a:hover,
+  .nav a.active {
+    color: var(--fg);
+  }
+  .nav a:hover .i,
+  .nav a.active .i {
+    color: var(--c);
+  }
+  .nav a:hover::after,
+  .nav a.active::after {
+    transform: scaleX(1);
+  }
+  .avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    font-size: 13px;
+    color: var(--fg-2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .avail:hover {
+    border-color: var(--ch2);
+    color: var(--fg);
+  }
+  .blip {
+    width: 7px;
+    height: 7px;
+    background: var(--ch2);
+    animation: blip 2s steps(1) infinite;
+  }
+  @keyframes blip {
+    0%, 70% { opacity: 1; }
+    71%, 100% { opacity: 0.25; }
+  }
+  .menu-btn {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--fg);
+  }
+  .menu-btn .t-close {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] .t-open {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] .t-close {
+    display: inline;
+  }
+  .bars {
+    position: relative;
+    width: 22px;
+    height: 10px;
+  }
+  .bars i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease), top 0.35s var(--ease);
+  }
+  .bars i:first-child { top: 0; }
+  .bars i:last-child { top: 8.5px; }
+  .menu-btn[aria-expanded='true'] .bars i:first-child { top: 4.25px; transform: rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .bars i:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  .mobile-menu ul {
+    padding-top: 24px;
+  }
+  .mobile-menu li {
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .mobile-menu.open li {
+    opacity: 1;
+    transform: none;
+  }
+  .mobile-menu.open li:nth-child(2) { transition-delay: 0.04s; }
+  .mobile-menu.open li:nth-child(3) { transition-delay: 0.08s; }
+  .mobile-menu.open li:nth-child(4) { transition-delay: 0.12s; }
+  .mobile-menu li a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 20px 0;
+    font-size: clamp(34px, 10vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .mobile-menu li a .i {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--c);
+    min-width: 2em;
+  }
+  .mobile-menu li a .en {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .mobile-menu li a[aria-current='page'] {
+    color: var(--c);
+  }
+  .mm-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 32px 0 48px;
+    font-size: 13px;
+    color: var(--fg-2);
+  }
+
+  @media (max-width: 1080px) {
+    .avail { display: none; }
+  }
+  @media (max-width: 720px) {
+    .nav { display: none; }
+    .menu-btn { display: inline-flex; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  // 滚动：出现背景；向下滚动时收起，向上时出现
+  let lastY = window.scrollY;
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('scrolled', y > 8);
+    const menuOpen = btn?.getAttribute('aria-expanded') === 'true';
+    if (!menuOpen) header?.classList.toggle('hide', y > 420 && y > lastY + 2);
+    if (y < lastY - 2) header?.classList.remove('hide');
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+
+  // 移动端菜单
+  const setMenu = (open: boolean) => {
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('open'));
+      header?.classList.add('scrolled');
+    } else {
+      menu.classList.remove('open');
+      menu.hidden = true;
+    }
+  };
+  btn?.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  window.matchMedia('(min-width: 721px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+</script>

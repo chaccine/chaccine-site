@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="404 · 无信号" description="这个页面不存在。" noindex>
+  <section class="nosig graticule">
+    <div class="wrap inner">
+      <div class="top mono">
+        <span><b>CH1</b> NO SIGNAL</span>
+        <span>TRIG · WAITING…</span>
+      </div>
+
+      <div class="screen" aria-hidden="true">
+        <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+          <path class="noise" d="M0 100 L60 98 L90 103 L130 99 L170 101 L220 97 L260 102 L300 100 L360 99 L400 101 L440 98 L470 100 L520 102 L560 99 L600 100" />
+          <path class="flat" d="M600 100 H1200" />
+          <path class="blip" d="M600 100 L612 100 L620 40 L630 160 L640 100 L660 100" />
+        </svg>
+      </div>
+
+      <h1><span class="code wide">404</span><span class="zh">无信号</span></h1>
+      <p class="msg">示波器没有捕捉到这个地址。页面可能被移动了，或者链接输错了一位。</p>
+      <div class="actions">
+        <a class="btn primary c-ch1" href="/">回到首页 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn c-ch1" href="/projects/">项目</a>
+        <a class="btn c-ch2" href="/blog/">博客</a>
+        <a class="btn c-ch3" href="/about/">关于</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nosig {
+    --cell: 72px;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--header-h);
+  }
+  .inner {
+    padding-block: 64px;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .top b {
+    padding: 2px 6px;
+    margin-right: 8px;
+    background: var(--ch1);
+    color: #0c0d0c;
+    font-weight: 500;
+  }
+  .screen {
+    height: clamp(120px, 20vw, 200px);
+    margin-block: 28px 40px;
+    border-top: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line-2);
+  }
+  .screen svg {
+    width: 100%;
+    height: 100%;
+  }
+  .screen path {
+    fill: none;
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+  }
+  .noise,
+  .flat {
+    stroke: var(--ch1);
+    opacity: 0.8;
+  }
+  .blip {
+    stroke: var(--ch1);
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: blip 3.2s var(--ease-in-out) 0.6s infinite;
+  }
+  @keyframes blip {
+    0%, 20% { stroke-dashoffset: 400; }
+    50%, 70% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -400; }
+  }
+  h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+    flex-wrap: wrap;
+    line-height: 0.9;
+  }
+  .code {
+    font-size: clamp(88px, 17vw, 240px);
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--fg);
+  }
+  .zh {
+    font-size: clamp(36px, 6vw, 80px);
+    font-weight: 800;
+  }
+  .msg {
+    margin-top: 24px;
+    max-width: 30em;
+    font-size: 17px;
+    color: var(--fg-2);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+</style>

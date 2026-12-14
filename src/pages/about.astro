@@ -1,93 +1,457 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, skillGroups, honors, campus } from '../data/site';
+import Pinout from '../components/Pinout.astro';
+import Status from '../components/Status.astro';
+import { site, education, honors, campus, nextUp, channelOf } from '../data/site';
+import { projects, pad } from '../data/content';
 
-const pad = (n: number) => String(n).padStart(2, '0');
+const honorLabel = { won: '获奖', passed: '已通过', pending: '待公布', planned: '计划' } as const;
 ---
-<Base title="关于 — 马晨彤 / Chac">
-  <section class="page-head">
-    <div class="page-kicker rise d1">
-      <span class="label"><span class="zh">关于</span> — About the Author</span>
-    </div>
-    <div class="chapter-head rise d2">
-      <span class="big-no">§</span>
-      <h1>关于我</h1>
-      <span class="en">About the Author<br />Colophon</span>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-text rise d3">
-        <p>{site.intro}</p>
-        <p>
-          我的学习方式很「工程化」：<strong>先做一个能跑的东西，再回头补原理</strong>。
-          从实习项目里焊完第一块板子，到把重复劳动自动化，再到维护自己的云服务器和 AI 学习流水线——
-          每个项目都是一次把课堂知识落地的练习。
-        </p>
-        <p>
-          如果你对我的项目感兴趣，或者有实习与合作的机会，欢迎通过邮箱或 GitHub 联系我。
-        </p>
+<Base title="关于" description="关于马晨彤（Chac）：青岛科技大学电子信息科学与技术专业大三学生，方向为嵌入式系统、硬件开发、AI 工具链与自动化。" type="profile">
+  <section class="page-head graticule">
+    <div class="wrap">
+      <div class="crumbs">
+        <span class="chip c-ch3"><b>03</b> 关于</span>
+        <span class="label">About the author · Datasheet</span>
       </div>
-      <div class="about-side rise d4">
-        <figure class="portrait portrait-about">
-          <img src="/avatar.svg" alt="{site.name}的水彩插画头像" width="800" height="800" />
-          <figcaption><span>Fig. 01</span> The Author — 水彩插画</figcaption>
-        </figure>
-        <ul class="fact-list">
-        <li><span class="k">姓名</span><span class="v">{site.name} · {site.alias}</span></li>
-        <li><span class="k">学校 / 专业</span><span class="v">{site.school}<br />{site.major}（{site.grade}）</span></li>
-        <li><span class="k">方向</span><span class="v">{site.direction}</span></li>
-        <li><span class="k">意向城市</span><span class="v">{site.cities.replace('意向城市：', '')}</span></li>
-        <li><span class="k">GitHub</span><span class="v"><a class="u-link" href={site.github}>github.com/chaccine</a></span></li>
-        <li><span class="k">邮箱</span><span class="v"><a class="u-link" href={`mailto:${site.email}`}>{site.email}</a></span></li>
-        </ul>
+      <h1>
+        关于我
+        <span class="en">{site.pinyin} · {site.alias}</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="wrap intro-grid">
+    <div class="bio" data-reveal>
+      <p class="big">{site.lede}</p>
+      <p>{site.intro}</p>
+      <p>
+        我的学习方式很「工程化」：<strong>先做一个能跑的东西，再回头补原理</strong>。从实习项目里焊完第一块板子，到把重复劳动做成自动化工具，再到维护自己的云服务器和 AI 学习流水线——每个项目都是一次把课堂知识落地的练习。
+      </p>
+      <p>
+        我大量使用 AI 编程助手和多智能体协作。在每个项目页里，我都会写清楚<strong>哪些是我做的决定和验证，哪些是 AI 完成的实现</strong>——这是我觉得对自己、也对看这个网站的人诚实的方式。
+      </p>
+      <div class="cta">
+        <a class="btn primary c-ch3" href={`mailto:${site.email}`}>发邮件给我 <span class="arrow ne" aria-hidden="true">↗</span></a>
+        <a class="btn c-ch2" href={site.github} target="_blank" rel="me noopener">GitHub <span class="arrow ne" aria-hidden="true">↗</span></a>
       </div>
     </div>
+
+    <aside class="dossier" data-reveal style="--d:1">
+      <figure class="portrait">
+        <img src="/avatar.svg" alt={`${site.name}的水彩插画头像`} width="800" height="800" loading="lazy" decoding="async" />
+        <figcaption class="mono"><span>FIG. 01</span><span>插画头像 · Illustration</span></figcaption>
+      </figure>
+      <dl>
+        <div><dt class="label">姓名</dt><dd>{site.name} · {site.alias}</dd></div>
+        <div><dt class="label">学校</dt><dd>{site.school}<small>{site.schoolEn}</small></dd></div>
+        <div><dt class="label">专业</dt><dd>{site.major} · {site.degree}</dd></div>
+        <div><dt class="label">年级</dt><dd>{site.grade}</dd></div>
+        <div><dt class="label">方向</dt><dd>{site.direction}</dd></div>
+        <div><dt class="label">意向城市</dt><dd>{site.cities.join(' / ')}</dd></div>
+        <div><dt class="label">状态</dt><dd class="avail"><span class="blip" aria-hidden="true"></span>{site.availability}</dd></div>
+        <div><dt class="label">邮箱</dt><dd><a class="ulink" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt class="label">GitHub</dt><dd><a class="ulink" href={site.github} target="_blank" rel="me noopener">github.com/{site.githubHandle}</a></dd></div>
+      </dl>
+    </aside>
   </section>
 
-  <section class="chapter">
-    <div class="chapter-head">
-      <span class="big-no">01</span>
-      <h2>技能</h2>
-      <span class="en">Capabilities<br />Tools of the Trade</span>
+  <!-- 01 教育背景 -->
+  <section class="section wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta"><span class="num">01 / EDUCATION</span></div>
+      <h2>教育背景<span class="en">Education</span></h2>
     </div>
-    <div class="skills">
-      {skillGroups.map((g, i) => (
-        <div class="skill-row">
-          <div class="cat">{g.title}</div>
-          <div class="items">
-            {g.items.map((item, j) => (
-              <>{j > 0 && <span class="sep">·</span>}<b>{item}</b></>
-            ))}
-          </div>
-          <span class="no">/ {pad(i + 1)}</span>
-        </div>
-      ))}
+    <div class="edu" data-reveal>
+      <div class="edu-main">
+        <span class="mono period">{education.period}</span>
+        <h3>{education.school}</h3>
+        <p>{education.major} · {education.degree} · {site.grade}</p>
+      </div>
+      <div class="edu-courses">
+        <span class="label">主修课程</span>
+        <ul>{education.courses.map((c) => <li>{c}</li>)}</ul>
+      </div>
     </div>
   </section>
 
-  <section class="chapter">
-    <div class="chapter-head">
-      <span class="big-no">02</span>
-      <h2>荣誉与证书</h2>
-      <span class="en">Honors<br />Certificates</span>
+  <!-- 02 技术能力 -->
+  <section class="section wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta"><span class="num">02 / PINOUT</span></div>
+      <h2>技术能力<span class="en">Capabilities</span></h2>
     </div>
-    <ul class="numbered">
-      {honors.map((h, i) => (
-        <li><span class="p-no">{pad(i + 1)}</span><span>{h}</span></li>
-      ))}
-    </ul>
+    <div data-reveal><Pinout /></div>
   </section>
 
-  <section class="chapter">
-    <div class="chapter-head">
-      <span class="big-no">03</span>
-      <h2>校园经历</h2>
-      <span class="en">Campus<br />Experience</span>
+  <!-- 03 项目与实践 -->
+  <section class="section wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta"><span class="num">03 / PRACTICE</span></div>
+      <h2>项目与实践<span class="en">Projects &amp; Practice</span></h2>
+      <p class="sec-aside">目前还没有正式实习经历，<br />寒假与暑期实习在计划中。</p>
     </div>
-    <ul class="numbered">
-      {campus.map((c, i) => (
-        <li><span class="p-no">{pad(i + 1)}</span><span>{c}</span></li>
-      ))}
-    </ul>
+    <ol class="p-index" data-reveal>
+      {projects.map((p, i) => {
+        const ch = channelOf(p.category);
+        return (
+          <li>
+            <a href={`/projects/${p.slug}/`} class={`c-${ch.id}`}>
+              <span class="mono no">{pad(i + 1)}</span>
+              <span class="t">{p.title}</span>
+              <span class="r">{p.role ?? ch.label}</span>
+              <Status status={p.status} />
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <!-- 04 荣誉与证书 / 05 校园经历 -->
+  <section class="section wrap two-col">
+    <div>
+      <div class="sec-head mini" data-reveal>
+        <div class="sec-meta"><span class="num">04 / HONORS</span></div>
+        <h2>荣誉与证书<span class="en">Honors &amp; Certificates</span></h2>
+      </div>
+      <ul class="honors" data-reveal>
+        {honors.map((h) => (
+          <li class={h.state}>
+            <span class="badge mono">{honorLabel[h.state]}</span>
+            <span class="t">{h.title}</span>
+            {h.note && <span class="n">{h.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head mini" data-reveal>
+        <div class="sec-meta"><span class="num">05 / CAMPUS</span></div>
+        <h2>校园经历<span class="en">Campus</span></h2>
+      </div>
+      <ul class="campus" data-reveal>
+        {campus.map((c) => (
+          <li>
+            <div class="c-head"><h3>{c.role}</h3><span class="mono">{c.period}</span></div>
+            <ul>{c.points.map((pt) => <li>{pt}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 接下来 -->
+  <section class="section wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-meta"><span class="num">06 / QUEUE</span></div>
+      <h2>接下来<span class="en">Next · 均为计划，尚未完成</span></h2>
+    </div>
+    <ol class="queue" data-reveal>
+      {nextUp.map((n, i) => (<li><span class="mono">0{i + 1}</span>{n}</li>))}
+    </ol>
   </section>
 </Base>
+
+<style>
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(36px, 6vw, 96px);
+    padding-top: clamp(48px, 7vw, 96px);
+  }
+  .bio p {
+    font-size: 16.5px;
+    line-height: 1.95;
+    color: #d8d6cf;
+    max-width: 36em;
+  }
+  .bio p + p {
+    margin-top: 1.1em;
+  }
+  .bio .big {
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 1.2em;
+    text-wrap: balance;
+  }
+  .bio strong {
+    color: var(--fg);
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--ch3) 24%, transparent) 0);
+  }
+  .cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .dossier {
+    align-self: start;
+    border: 1px solid var(--line-2);
+    background: var(--bg-2);
+  }
+  .portrait {
+    position: relative;
+    border-bottom: 1px solid var(--line-2);
+    background: #e9e4da;
+  }
+  .portrait img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.8s var(--ease);
+  }
+  .dossier:hover .portrait img {
+    filter: none;
+  }
+  .portrait figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--fg-2);
+    background: rgba(12, 13, 12, 0.86);
+  }
+  .dossier dl > div {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .dossier dl > div:last-child {
+    border-bottom: 0;
+  }
+  .dossier dt {
+    padding-top: 3px;
+  }
+  .dossier small {
+    display: block;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .avail {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .blip {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background: var(--ch2);
+  }
+
+  .edu {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .edu .period {
+    font-size: 12.5px;
+    color: var(--ch3);
+  }
+  .edu h3 {
+    margin-top: 10px;
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+  }
+  .edu p {
+    margin-top: 6px;
+    color: var(--fg-2);
+  }
+  .edu-courses ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .edu-courses li {
+    padding: 6px 12px;
+    border: 1px solid var(--line-2);
+    font-size: 14px;
+  }
+
+  .p-index {
+    border-top: 1px solid var(--line-2);
+  }
+  .p-index a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.25s, padding 0.35s var(--ease);
+  }
+  .p-index a:hover {
+    background: var(--bg-2);
+    padding-left: 12px;
+  }
+  .p-index .no {
+    font-size: 12px;
+    color: var(--c);
+  }
+  .p-index .t {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .p-index .r {
+    font-size: 13.5px;
+    color: var(--fg-3);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(36px, 5vw, 72px);
+  }
+  .sec-head.mini h2 {
+    grid-column: 1 / -1;
+  }
+  .sec-head.mini .sec-meta {
+    grid-column: 1 / -1;
+    margin-bottom: 14px;
+  }
+  .honors li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 4px 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .honors li:first-child {
+    border-top: 1px solid var(--line-2);
+  }
+  .badge {
+    grid-row: span 2;
+    align-self: start;
+    padding: 2px 0;
+    text-align: center;
+    font-size: 11px;
+    border: 1px solid var(--line-2);
+    color: var(--fg-2);
+  }
+  .honors .won .badge {
+    background: var(--ch1);
+    border-color: var(--ch1);
+    color: #0c0d0c;
+  }
+  .honors .passed .badge {
+    border-color: var(--fg-2);
+    color: var(--fg);
+  }
+  .honors .planned .badge {
+    border-style: dashed;
+  }
+  .honors .t {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .honors .n {
+    font-size: 13.5px;
+    color: var(--fg-3);
+  }
+  .campus > li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .campus > li:first-child {
+    border-top: 1px solid var(--line-2);
+  }
+  .c-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .c-head h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .c-head span {
+    font-size: 12px;
+    color: var(--fg-3);
+    white-space: nowrap;
+  }
+  .campus ul {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .campus ul li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--fg-2);
+  }
+  .campus ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 8px;
+    height: 1px;
+    background: var(--ch3);
+  }
+  .queue {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .queue li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border: 1px dashed var(--line-3);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .queue .mono {
+    font-size: 12px;
+    color: var(--ch3);
+  }
+
+  @media (max-width: 960px) {
+    .intro-grid,
+    .edu,
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+    .dossier {
+      max-width: 520px;
+    }
+    .queue {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .p-index a {
+      grid-template-columns: 36px 1fr;
+    }
+    .p-index .r {
+      grid-column: 2;
+    }
+    .p-index :global(.status) {
+      grid-column: 2;
+    }
+    .queue {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
