@@ -1,93 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, skillGroups, honors, campus } from '../data/site';
-
-const pad = (n: number) => String(n).padStart(2, '0');
+import { site, honors, campus } from '../data/site';
+import Skills from '../components/Skills.astro';
+import Icon from '../components/Icon.astro';
 ---
-<Base title="关于 — 马晨彤 / Chac">
-  <section class="page-head">
-    <div class="page-kicker rise d1">
-      <span class="label"><span class="zh">关于</span> — About the Author</span>
-    </div>
-    <div class="chapter-head rise d2">
-      <span class="big-no">§</span>
-      <h1>关于我</h1>
-      <span class="en">About the Author<br />Colophon</span>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-text rise d3">
-        <p>{site.intro}</p>
-        <p>
-          我的学习方式很「工程化」：<strong>先做一个能跑的东西，再回头补原理</strong>。
-          从实习项目里焊完第一块板子，到把重复劳动自动化，再到维护自己的云服务器和 AI 学习流水线——
-          每个项目都是一次把课堂知识落地的练习。
-        </p>
-        <p>
-          如果你对我的项目感兴趣，或者有实习与合作的机会，欢迎通过邮箱或 GitHub 联系我。
-        </p>
-      </div>
-      <div class="about-side rise d4">
-        <figure class="portrait portrait-about">
-          <img src="/avatar.svg" alt="{site.name}的水彩插画头像" width="800" height="800" />
-          <figcaption><span>Fig. 01</span> The Author — 水彩插画</figcaption>
-        </figure>
-        <ul class="fact-list">
-        <li><span class="k">姓名</span><span class="v">{site.name} · {site.alias}</span></li>
-        <li><span class="k">学校 / 专业</span><span class="v">{site.school}<br />{site.major}（{site.grade}）</span></li>
-        <li><span class="k">方向</span><span class="v">{site.direction}</span></li>
-        <li><span class="k">意向城市</span><span class="v">{site.cities.replace('意向城市：', '')}</span></li>
-        <li><span class="k">GitHub</span><span class="v"><a class="u-link" href={site.github}>github.com/chaccine</a></span></li>
-        <li><span class="k">邮箱</span><span class="v"><a class="u-link" href={`mailto:${site.email}`}>{site.email}</a></span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter">
-    <div class="chapter-head">
-      <span class="big-no">01</span>
-      <h2>技能</h2>
-      <span class="en">Capabilities<br />Tools of the Trade</span>
-    </div>
-    <div class="skills">
-      {skillGroups.map((g, i) => (
-        <div class="skill-row">
-          <div class="cat">{g.title}</div>
-          <div class="items">
-            {g.items.map((item, j) => (
-              <>{j > 0 && <span class="sep">·</span>}<b>{item}</b></>
-            ))}
-          </div>
-          <span class="no">/ {pad(i + 1)}</span>
+<Base title="关于我" description={site.name + '的学习方向、技术栈、校园经历与联系方式。'}>
+  <div class="wrap">
+    <section class="bio">
+      <div>
+        <div class="eyebrow">/ ABOUT ME</div>
+        <h1>{site.name} <span>{site.alias}</span></h1>
+        <p>{site.school} · {site.major} · {site.grade}</p>
+        <p>我喜欢先做出能跑的东西，再回头弄懂原理。在学校实习时，我从画原理图开始，自己焊板、调试，再写程序让单片机通过蓝牙和软件通信。</p>
+        <p>最近在做<a href="/projects/signal-generator/">多路信号发生器</a>，也在试着用 <a href="/projects/ai-learning-pipeline/">AI 整理课程资料</a>。欢迎交流项目，或联系我聊聊实习机会。</p>
+        <div class="location"><Icon name="pin" size={17}/>{site.cities}</div>
+        <div class="actions">
+          <a class="btn primary" href={'mailto:' + site.email}><Icon name="mail" size={18}/>联系我</a>
+          <a class="btn" href={site.github}><Icon name="github" size={18}/>GitHub</a>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="chapter">
-    <div class="chapter-head">
-      <span class="big-no">02</span>
-      <h2>荣誉与证书</h2>
-      <span class="en">Honors<br />Certificates</span>
-    </div>
-    <ul class="numbered">
-      {honors.map((h, i) => (
-        <li><span class="p-no">{pad(i + 1)}</span><span>{h}</span></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="chapter">
-    <div class="chapter-head">
-      <span class="big-no">03</span>
-      <h2>校园经历</h2>
-      <span class="en">Campus<br />Experience</span>
-    </div>
-    <ul class="numbered">
-      {campus.map((c, i) => (
-        <li><span class="p-no">{pad(i + 1)}</span><span>{c}</span></li>
-      ))}
-    </ul>
-  </section>
+      </div>
+      <img width="800" height="800" src="/avatar.svg" alt={site.name + '的水彩插画头像'}/>
+    </section>
+    <Skills/>
+    <section class="section records">
+      {[[ '荣誉与证书',honors ],[ '校园经历',campus ]].map(([title,items]) =>
+        <div><h2>{title}</h2><ul>{(items as string[]).map(item => <li>{item}</li>)}</ul></div>)}
+    </section>
+  </div>
 </Base>

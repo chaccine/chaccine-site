@@ -16,7 +16,8 @@ src/
     blog/          # 每篇博客一个 .md，文件名即 URL，如 hello.md → /blog/hello/
   pages/           # 页面模板：index / projects / blog / about
   layouts/         # 全站布局与导航
-  styles/global.css# 全站样式（极简编辑排版风：暖白纸面 + 衬线标题 + 砖红点缀）
+  components/      # 项目筛选、文章与首页共用组件
+  styles/          # global.css 为通用排版，palette.css 定义配色，studio.css 用于首屏
 public/            # 静态文件（favicon 等），放这里的文件以 /文件名 访问
 ```
 
@@ -36,6 +37,7 @@ title: 项目名
 summary: 一句话简介（显示在卡片上）
 status: 进行中 / 已完成 / 课程设计（如实标注）
 order: 7
+category: 硬件
 tags: [标签1, 标签2]
 ---
 
@@ -60,6 +62,12 @@ tags: [标签]
 ```
 
 博客列表按 `date` 倒序，首页自动展示最新 3 篇。
+
+## Chac Studio 预览版
+
+三套工作室光线素材在 public/studio-*.webp。触点按原图比例定位，改图时请对照显示器、书架、示波器、台灯和猫的位置调整 studio.css。示波器为波形演示，不能用作项目实测。
+
+项目分类取自 Markdown 的 category 字段。首页仍按 order 展示前三项。场景插图仅用于展示。
 
 ## 本地开发
 

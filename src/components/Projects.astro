@@ -1,0 +1,37 @@
+---
+import { projects } from '../data/content';
+import Icon from './Icon.astro';
+const { featured = false } = Astro.props;
+const entries = featured ? projects.slice(0,3) : projects;
+const filters = ['全部', ...new Set(projects.map(p => p.category).filter(Boolean))];
+---
+{!featured && <div class="filters" role="group" aria-label="筛选项目" hidden>
+  {filters.map((filter,i) => <button type="button" aria-pressed={i === 0}>{filter}</button>)}
+</div>}
+<div class="cards">
+  {entries.map((p,i) => (
+    <a class="project" href={'/projects/' + p.slug + '/'} data-category={p.category}>
+      <div class="pno">{String(i+1).padStart(2,'0')} <span>/ {p.category}</span></div>
+      <div class="caption">
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        <div class="tags">{p.tags?.map((t: string) => <span>{t}</span>)}</div>
+      </div>
+      <span class="badge">{p.status}</span>
+      <Icon name="out" size={21}/>
+    </a>
+  ))}
+</div>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters');
+  if (filters) {
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll('button');
+    buttons.forEach((button,i) => button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelectorAll<HTMLElement>('[data-category]').forEach(card => {
+        card.hidden = i !== 0 && card.dataset.category !== button.textContent;
+      });
+    }));
+  }
+</script>

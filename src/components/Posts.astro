@@ -1,0 +1,15 @@
+---
+import { posts } from '../data/content';
+import Icon from './Icon.astro';
+const { latest = false } = Astro.props;
+---
+<div class="posts">
+  {(latest ? posts.slice(0,3) : posts).map(p => (
+    <a href={'/blog/' + p.slug + '/'}>
+      <time datetime={p.date}>{p.date.replaceAll('-', '.')}</time>
+      <div><h3>{p.title}</h3><p>{p.summary}</p></div>
+      <Icon name="arrow"/>
+    </a>
+  ))}
+  {!posts.length && <p>文章整理中。</p>}
+</div>
