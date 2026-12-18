@@ -1,0 +1,28 @@
+.prose figure.b12 { margin: 1.5em 0 }
+.b12 img { width: 100%; border-radius: 5px }
+.b12 figcaption, .b12 small { display: block; font-size: 14px; line-height: 1.65; color: var(--muted) }
+.b12 figcaption { margin-top: 10px }
+.b12 .pair, .b12 .branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; text-align: center }
+.b12 .pair small { padding-top: 8px }
+.b12 .diagram { padding: 26px; background: #e8eee6; border: 1px solid #cddbd0; border-radius: 10px; text-align: center; color: #053b2c }
+.b12 .unit { background: #fffef9; border: 1px solid #b6c9be; border-radius: 6px; padding: 12px 6px; max-width: 370px; margin: auto; line-height: 1.55 }
+.b12 .unit small { color: #52675f }
+.b12 .bus { color: #995023; font-size: 14px; font-weight: 700; line-height: 2.7 }
+.b12 .main { max-width: none; background: #063f32; color: white; border: 0; padding: 17px }
+.b12 .main small { color: #c5e5d7 }
+.b12 .branch { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.b12 .branch > div { display: flex; flex-direction: column }
+.b12 .branch .unit { margin: 0; flex: 1; display: flex; flex-direction: column; justify-content: center }
+.b12 .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 660px; margin: auto }
+.b12 .phone { text-align: center; font-size: 14px; color: var(--ink) }
+.b12 .viewport { margin-top: 8px; border-radius: 15px; overflow: hidden; border: 1px solid #becdc4 }
+.b12 .viewport img { border-radius: 0 }
+.b12 .phones + figcaption { max-width: 660px; margin: 14px auto }
+@media (max-width: 615px) {
+  .b12 .phones { grid-template-columns: 1fr; max-width: 324px }
+  .b12 .diagram { padding: 12px 8px }
+  .b12 .branch { gap: 5px }
+  .b12 .branch .unit { padding: 9px 2px; font-size: 14px }
+  .b12 .branch small, .b12 .branch .bus { font-size: 11px }
+  .b12 .pair { grid-template-columns: 1fr }
+}
