@@ -7,6 +7,8 @@ category: Web
 tags: [Vue 3, Fastify, SQLite, DeepSeek]
 ---
 
+<link rel="stylesheet" href="/classhub/shots.css">
+
 ## 背景
 
 项目时间是 2026.11 – 2026.12。2.0 在 2026-12-18 重建并部署。这是我参加 2026 青岛科技大学人工智能应用创新大赛的作品。
@@ -15,15 +17,49 @@ tags: [Vue 3, Fastify, SQLite, DeepSeek]
 
 2.0 沿用这三条线，让模型参与起草、查询、催办和周报。发出去之前仍由班长核对。在线演示：[http://59.110.9.18:3100/](http://59.110.9.18:3100/)。登录页有「评委一键体验」，不用输入密码，可以切换班长和同学身份。电脑和手机都能直接打开。
 
+<figure class="hub">
+  <img src="/classhub/dashboard-desktop.webp" width="1600" height="899" alt="桌面端班长工作台首页，上方是班务风险与状态看板，下方是风险预警列表" />
+  <figcaption>图 1　桌面端班长工作台。首页是班务风险与状态看板，含统计卡片和风险预警列表。</figcaption>
+</figure>
+
 ## 我做了什么
 
 模型没有配置、超时、输出不合格，或者主动关掉 AI 时，接口改为返回本地规则结果，并标明已降级。页面不会把失败说成模型回答。线上最终验收覆盖下面 5 项 DeepSeek 能力。
 
 - **一句话建班务**。班长粘贴一段通知，或用口语交代。模型拆成通知、关联签到和材料收集任务的草案。标题、正文、截止时间和提交方式都可以改。确认后在一次 SQLite 事务里写入勾选的项目，任一校验失败就全部回滚。同一份草案不能重复发布。
+
+<figure class="hub">
+  <img src="/classhub/ai-workflow.webp" width="1600" height="899" loading="lazy" decoding="async" alt="AI 辅助中心的拆解草案，包含通知、关联签到和材料收集任务，三项都标着将创建" />
+  <figcaption>图 2　AI 辅助中心的拆解草案。通知、关联签到和材料收集任务都标着「将创建」，标题和正文可以改。</figcaption>
+</figure>
+
 - **通知解读**。把一条通知整理成摘要、时间、对象、待办和备注。
 - **转发稿与催办**。按不同语气起草公告。催交、催读的名单由服务端按数据库填入，不交给模型生成。
 - **班务对话助手**。先按问题查询数据库，再组织回答，并附上统计和名单。回答里出现后端数据中没有的数字时，改用本地规则。可以复制成群提醒，或转成通知草稿。草稿不会自动发布。
+
+<figure class="hub">
+  <img src="/classhub/ai-assistant.webp" width="1600" height="899" loading="lazy" decoding="async" alt="对话式班务助手回答未交情况，附有收集任务卡片、相关名单，以及复制群提醒、转成通知草稿和查看任务" />
+  <figcaption>图 3　对话式班务助手。回答附有收集任务卡片和相关名单，下面是复制群提醒、转成通知草稿和查看任务。</figcaption>
+</figure>
+
 - **风险看板与周报**。首页风险列表只做数据库统计，不调用模型，包括临近截止、阅读率偏低、签到率偏低和尚未认领。周报分成总体情况、需要关注和下周建议。数字必须来自这些统计，核验失败就改用本地模板。
+
+<figure class="hub">
+  <img src="/classhub/weekly-report.webp" width="1600" height="899" loading="lazy" decoding="async" alt="本周班务周报弹窗，标着 AI 生成请核对，含通知阅读率、任务完成率、总体情况和需要关注" />
+  <figcaption>图 4　「本周班务周报」弹窗，标着「AI 生成 · 请核对」。里面有通知阅读率、任务完成率、总体情况和需要关注。图中的比例是打开弹窗时的演示数据。</figcaption>
+</figure>
+
+<figure class="hub">
+  <div class="phones">
+    <div class="phone"><b>班长端 · 工作台</b>
+      <div class="viewport"><img src="/classhub/mobile-admin.webp" width="600" height="1298" loading="lazy" decoding="async" alt="移动端班长工作台首页，含风险看板、统计卡片和底部导航"></div>
+    </div>
+    <div class="phone"><b>同学端 · 首页</b>
+      <div class="viewport"><img src="/classhub/mobile-student.webp" width="600" height="1298" loading="lazy" decoding="async" alt="移动端同学首页，含未读通知、进行中签到和待交任务"></div>
+    </div>
+  </div>
+  <figcaption>图 5　手机端。左是班长工作台，右是同学首页，能看到未读通知、进行中签到和待交任务。</figcaption>
+</figure>
 
 选题、功能取舍和是否发布由我决定。接口契约先写好，前端、后端和文案分头完成，我做联调和验收。
 
