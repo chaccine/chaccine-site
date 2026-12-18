@@ -2,7 +2,10 @@
 title: 基于 STC89C52RC 的蓝牙遥控小车
 summary: 独立完成控制板设计与焊接、C51 固件和 Android 控制端开发。通过双路 PWM 差速驱动、前后独立配平和蓝牙参数回读，实现手动遥控与自动路线控制。
 status: 已完成
-order: 4
+order: 1
+featured: true
+cardSummary: 独立完成控制板设计与焊接、C51 固件和 Android 遥控开发。针对直行跑偏，前进和倒车可分别校准左右轮，参数通过蓝牙写入并读回核对。
+previewType: car
 category: 硬件
 tags: [PCB 设计, C51, PWM, UART, Android]
 ---
@@ -109,3 +112,7 @@ tags: [PCB 设计, C51, PWM, UART, Android]
 - **实车联调**　完成蓝牙手动遥控与自动路线演示。往返距离采用开环计时控制，实际偏差受电池电压、负载和地面摩擦影响。
 
 项目由我负责电路设计、焊接装配、软硬件开发及实车联调，AI 辅助代码编写与测试。
+
+## 开发复盘
+
+[让一辆 51 单片机小车走直两米，为什么要改手机 App？](/blog/bluetooth-car-straight-line/)

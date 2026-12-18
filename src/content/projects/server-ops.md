@@ -2,7 +2,7 @@
 title: 个人云服务器运维
 summary: 维护两台 Linux 云服务器，管理服务进程，排查运行日志，并用脚本监测流量。
 status: 持续运行中
-order: 5
+order: 6
 category: 运维
 tags: [Linux, Azure, 阿里云, 安全加固]
 ---

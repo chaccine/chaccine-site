@@ -11,8 +11,8 @@ import Icon from '../components/Icon.astro';
         <div class="eyebrow">/ ABOUT ME</div>
         <h1>{site.name} <span>{site.alias}</span></h1>
         <p>{site.school} · {site.major} · {site.grade}</p>
-        <p>我喜欢先做出能跑的东西，再回头弄懂原理。在学校实习时，我从画原理图开始，自己焊板、调试，再写程序让单片机通过蓝牙和软件通信。</p>
-        <p>最近在做<a href="/projects/signal-generator/">多路信号发生器</a>，也在试着用 <a href="/projects/ai-learning-pipeline/">AI 整理课程资料</a>。欢迎交流项目，或联系我聊聊实习机会。</p>
+        <p>我喜欢把电路和软件放在一起调试。做<a href="/projects/school-practice/">蓝牙遥控小车</a>时，我设计并焊接了控制板。实车直行时会跑偏，于是我在手机端加了校准功能，前进和倒车可以分别调整左右轮的 PWM 占空比。</p>
+        <p>我也做汽车零件相关的工具，包括已经投入使用的<a href="/projects/parts-scraper/">零件抓取台</a>和正在验证的<a href="/projects/matting-pipeline/">批量抠图流水线</a>。欢迎交流项目，或联系我聊聊实习机会。</p>
         <div class="location"><Icon name="pin" size={17}/>{site.cities}</div>
         <div class="actions">
           <a class="btn primary" href={'mailto:' + site.email}><Icon name="mail" size={18}/>联系我</a>

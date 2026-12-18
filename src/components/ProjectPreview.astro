@@ -1,0 +1,53 @@
+---
+const {kind} = Astro.props;
+const timings = [{label:'CPU', seconds:23.33}, {label:'GPU', seconds:2.66}];
+---
+<div class="sample">
+  {kind === 'car' && <div class="prototype">
+    <img class="pcb" src="/school-practice/pcb-3d.webp" alt="控制板三维布局" width="1920" height="1574" loading="lazy"/>
+    <img class="phone" src="/school-practice/remote.webp" alt="安卓遥控界面" width="854" height="1749" loading="lazy"/>
+  </div>}
+  {kind === 'benchmark' && <div class="chart">
+    <b>双黑弯管 · 单张粗抠耗时</b>
+    {timings.map(t => <div class="series">
+      <span>{t.label}</span>
+      <div class="track"><div style={{width: t.seconds / timings[0].seconds * 100 + '%'}}></div></div>
+      <span>{t.seconds.toFixed(2)} s</span>
+    </div>)}
+  </div>}
+  {kind === 'workflow' && <div class="flow">
+    <svg viewBox="0 0 260 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="4" y="10" width="53" height="43" rx="5"/><path d="M4 21h53m-46-5h1m5 0h1m-6 13h13v16H12zm20 1h16m-16 7h12m-12 7h8"/>
+      <path class="accent" d="M69 32h21m-6-6 6 6-6 6m86-6h21m-6-6 6 6-6 6"/>
+      <path d="M105 11h50l-20 24v13l-10 6V35z"/><path class="accent" d="m120 20 6 6 11-11" transform="translate(2,2)"/>
+      <rect x="203" y="10" width="53" height="43" rx="5"/><path d="M203 23h53m-53 15h53m-36-15v30m18-30v30m-27-36h21"/>
+    </svg>
+    <div><span>品牌目录</span><span>字段清洗</span><span>带图报表</span></div>
+  </div>}
+</div>
+<style>
+  .sample {
+    grid-row: 1 / 3; grid-column: 1; width: 100%; aspect-ratio: 1.78; display:grid; place-items:center;
+    background-color: var(--hover); color: var(--ink); overflow:hidden; border-radius: var(--radius);
+    background-image: radial-gradient(var(--rule) .85px,transparent 1px); background-size: 13px 13px;
+  }
+  .prototype { width:100%;height:100%;position:relative }
+  .prototype img { position:absolute; filter:drop-shadow(1px 4px 5px #1e271820) }
+  .pcb { width:57%; top:9%; left:7%; transform: rotate(-5deg); border-radius:8px }
+  .phone { width:23%; top:8%; right:9%; transform:rotate(5deg); border:2px solid #11342f; border-radius:9px }
+  .chart,.flow { width:84%; font-size:clamp(12px,1vw,14px) }
+  .chart b { display:block; margin-bottom:6%; font-size:1.08em }
+  .series { display:grid; grid-template-columns:auto 1fr 7ch; gap:8px; align-items:center; font:1em var(--mono); margin-top:5% }
+  .track { background:var(--rule); height:10px; border-radius:2px }
+  .track div { background:var(--muted); height:100%; border-radius:2px }
+  .series:last-child .track div { background:var(--accent) }
+  .series span:last-child { text-align:right }
+  .flow div { display:flex; justify-content:space-between; margin-top:4%; font-weight:600 }
+  .flow svg { width:100%; height:auto }
+  .accent { stroke:var(--accent) }
+  @media(max-width:760px) {
+    .sample { grid-area: 2 / 1 / 3 / -1; aspect-ratio: auto; height: clamp(152px,47vw,215px) }
+    .prototype { width:min(100%,84vw,382px) }
+    .chart,.flow { max-width:310px; font-size:14px }
+  }
+</style>

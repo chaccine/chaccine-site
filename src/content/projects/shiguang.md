@@ -2,7 +2,7 @@
 title: 拾光 Shiguang
 summary: 把游戏和音乐里的灵感做成网页小作品，尝试用 JavaScript 和 AI 辅助开发设计互动玩法。
 status: 个人项目 · 持续更新
-order: 6
+order: 7
 category: Web
 tags: [Web, JavaScript, GitHub Pages]
 ---

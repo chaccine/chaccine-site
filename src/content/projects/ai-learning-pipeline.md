@@ -2,7 +2,7 @@
 title: AI 学习流水线
 summary: 把课程视频和扫描教材整理成可检索的笔记。已跑通一集课程，完成 247 页教材的转换。
 status: 持续迭代中
-order: 3
+order: 5
 category: AI 工具
 tags: [语音转写, OCR, Notion, MinerU, Python]
 ---

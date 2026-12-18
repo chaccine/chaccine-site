@@ -1,11 +1,18 @@
 ---
 title: 抠图自动化流水线
-summary: 汽车金属件与软管产品图的本地批量抠图与边缘精修：BiRefNet GPU 粗抠 + 多阶段传统视觉精修，在保证主体内部原图 RGB 零改动的前提下输出透明 PNG 与逐像素质检指标。
+summary: 为 6000 × 4000 像素的汽车零件图批量去背景。先用 BiRefNet 分离前景，再用 OpenCV 精修孔洞与边缘，逐像素检查主体内部的颜色是否改变。
 status: 迭代验证中
-order: 7
+order: 2
+featured: true
+cardSummary: 用 BiRefNet 与 OpenCV 在本地批量处理汽车零件图。3 张盲测图的 GPU 粗抠耗时为每张 0.99～2.66 秒，后续精修单独计时。
+previewType: benchmark
 category: AI 工具
 tags: [Python, ONNX Runtime, CUDA, OpenCV, SciPy, BiRefNet]
 ---
+
+## 验证进度
+
+已完成 10 张基准图和 3 张新图的测试。三张新图在距边缘至少 8.5 像素的主体内部均保持原始 RGB 值。弹簧卡箍的窄缝仍有漏抠，正在修正。
 
 ## 背景
 

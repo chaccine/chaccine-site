@@ -19,6 +19,7 @@ const modes = ['day','dusk','night'];
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={path.startsWith('/blog/') && path !== '/blog/' ? 'article' : 'website'} />
