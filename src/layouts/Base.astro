@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/palette.css';
+import { existsSync } from 'node:fs';
 import { site } from '../data/site';
 import Icon from '../components/Icon.astro';
 import LightIcon from '../components/LightIcon.astro';
@@ -9,6 +10,9 @@ const pageTitle = title ? title + ' — ' + site.name + ' / ' + site.alias : sit
 const path = Astro.url.pathname;
 const links = [['/', '首页'], ['/projects/', '项目'], ['/blog/', '博客'], ['/about/', '关于']];
 const canonical = new URL(path, Astro.site);
+const coverPath = '/social/' + path.split('/').filter(Boolean).join('-') + '.jpg';
+const hasCover = path !== '/' && existsSync('public' + coverPath);
+const preview = new URL(hasCover ? coverPath : '/studio-day.webp', Astro.site);
 const modes = ['day','dusk','night'];
 ---
 <!doctype html>
@@ -24,7 +28,12 @@ const modes = ['day','dusk','night'];
     <meta property="og:description" content={description} />
     <meta property="og:type" content={path.startsWith('/blog/') && path !== '/blog/' ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/studio-'+modes[0]+'.webp', Astro.site)} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content={hasCover ? '1200' : '1672'} />
+    <meta property="og:image:height" content={hasCover ? '630' : '941'} />
+    <meta property="og:image:alt" content={hasCover ? pageTitle : 'Chac Studio 的工作台'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={preview} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
     <script is:inline>
       try {

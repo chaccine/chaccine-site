@@ -4,8 +4,12 @@ const timings = [{label:'CPU', seconds:23.33}, {label:'GPU', seconds:2.66}];
 ---
 <div class="sample">
   {kind === 'car' && <div class="prototype">
-    <img class="pcb" src="/school-practice/pcb-3d.webp" alt="控制板三维布局" width="1920" height="1574" loading="lazy"/>
-    <img class="phone" src="/school-practice/remote.webp" alt="安卓遥控界面" width="854" height="1749" loading="lazy"/>
+    <img class="pcb" src="/thumbs/pcb.webp" alt="控制板三维布局" width="1920" height="1574" loading="lazy"/>
+    <img class="phone" src="/thumbs/remote.webp" alt="安卓遥控界面" width="854" height="1749" loading="lazy"/>
+  </div>}
+  {kind === 'hub' && <div class="prototype hub">
+    <img class="desktop" src="/thumbs/dashboard.webp" alt="班长工作台与风险看板" width="1600" height="899" loading="lazy"/>
+    <img class="phone" src="/thumbs/student.webp" alt="同学端待办列表" width="600" height="1298" loading="lazy"/>
   </div>}
   {kind === 'benchmark' && <div class="chart">
     <b>双黑弯管 · 单张粗抠耗时</b>
@@ -28,13 +32,19 @@ const timings = [{label:'CPU', seconds:23.33}, {label:'GPU', seconds:2.66}];
 <style>
   .sample {
     grid-row: 1 / 3; grid-column: 1; width: 100%; aspect-ratio: 1.78; display:grid; place-items:center;
-    background-color: var(--hover); color: var(--ink); overflow:hidden; border-radius: var(--radius);
+    border:1px solid color-mix(in srgb,var(--ink) 10%,transparent); background-color:var(--hover); color: var(--ink); overflow:hidden; border-radius: var(--radius);
     background-image: radial-gradient(var(--rule) .85px,transparent 1px); background-size: 13px 13px;
   }
   .prototype { width:100%;height:100%;position:relative }
-  .prototype img { position:absolute; filter:drop-shadow(1px 4px 5px #1e271820) }
+  .prototype img { position:absolute; box-shadow:0 4px 10px #13271726 }
   .pcb { width:57%; top:9%; left:7%; transform: rotate(-5deg); border-radius:8px }
   .phone { width:23%; top:8%; right:9%; transform:rotate(5deg); border:2px solid #11342f; border-radius:9px }
+  .hub .desktop { width:76%; top:12%; left:6%; border:3px solid #183830; border-radius:7px }
+  .hub .phone { width:21%; top:13%; right:6%; border-color:#183830 }
+  .sample > div { transition:transform .22s ease-out }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    :global(.showcase:hover) .sample > div { transform:scale(1.035) }
+  }
   .chart,.flow { width:84%; font-size:clamp(12px,1vw,14px) }
   .chart b { display:block; margin-bottom:6%; font-size:1.08em }
   .series { display:grid; grid-template-columns:auto 1fr 7ch; gap:8px; align-items:center; font:1em var(--mono); margin-top:5% }

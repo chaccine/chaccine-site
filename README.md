@@ -67,7 +67,7 @@ tags: [标签]
 
 三套工作室光线素材在 public/studio-*.webp。触点按原图比例定位，改图时请对照显示器、书架、示波器、台灯和猫的位置调整 studio.css。示波器为波形演示，不能用作项目实测。
 
-项目分类取自 Markdown 的 category 字段。首页仍按 order 展示前三项。场景插图仅用于展示。
+项目分类取自 Markdown 的 category 字段。首页仅展示 featured: true 的项目，按 featuredOrder 排序，缺省时沿用 order。场景插图仅用于展示。
 
 ## 本地开发
 

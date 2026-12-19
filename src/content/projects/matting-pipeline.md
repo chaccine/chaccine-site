@@ -3,7 +3,7 @@ title: 抠图自动化流水线
 summary: 为 6000 × 4000 像素的汽车零件图批量去背景。先用 BiRefNet 分离前景，再用 OpenCV 精修孔洞与边缘，逐像素检查主体内部的颜色是否改变。
 status: 迭代验证中
 order: 2
-featured: true
+featured: false
 cardSummary: 用 BiRefNet 与 OpenCV 在本地批量处理汽车零件图。3 张盲测图的 GPU 粗抠耗时为每张 0.99～2.66 秒，后续精修单独计时。
 previewType: benchmark
 category: AI 工具

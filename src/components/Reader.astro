@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+import '../styles/reader.css';
+---
+<div class="reading-progress" aria-hidden="true"></div>
+<dialog class="viewer" aria-label="图片浏览">
+  <div class="viewer-bar">
+    <span class="counter" aria-live="polite"></span>
+    <button class="zoom" aria-pressed="false">查看原图</button>
+    <button class="dismiss" aria-label="关闭图片" autofocus>×</button>
+  </div>
+  <div class="canvas"><img alt="" /></div>
+  <div class="viewer-bar">
+    <button class="previous" aria-label="上一张"><Icon name="back"/></button>
+    <span class="description"></span>
+    <button class="next" aria-label="下一张"><Icon name="arrow"/></button>
+  </div>
+</dialog>
+<script>
+  // Preserve native tables and their headers. On small screens show the label next to each value.
+  document.querySelectorAll<HTMLTableElement>('.prose table').forEach(table => {
+    if (!table.tHead) return;
+    const columns = Array.from(table.tHead.rows[0].cells, c => c.textContent?.trim() ?? '');
+    table.querySelectorAll('tbody tr').forEach(row => {
+      row.querySelectorAll('td').forEach((cell,i) => cell.dataset.label = columns[i]);
+    });
+    table.classList.add('responsive');
+  });
+
+  const pictures = Array.from(document.querySelectorAll<HTMLImageElement>('.prose img'))
+    .filter(img => !img.closest('a,button'));
+  const viewer = document.querySelector<HTMLDialogElement>('dialog.viewer')!;
+  if (pictures.length && viewer.showModal) {
+    const image = viewer.querySelector('img')!;
+    const canvas = viewer.querySelector<HTMLElement>('.canvas')!;
+    const zoom = viewer.querySelector<HTMLButtonElement>('.zoom')!;
+    const previous = viewer.querySelector<HTMLButtonElement>('.previous')!;
+    const next = viewer.querySelector<HTMLButtonElement>('.next')!;
+    const counter = viewer.querySelector<HTMLElement>('.counter')!;
+    const description = viewer.querySelector<HTMLElement>('.description')!;
+    let current = 0;
+    const total = pictures.length;
+    previous.disabled = next.disabled = total === 1;
+
+    function setZoom(full: boolean) {
+      canvas.classList.toggle('actual', full);
+      zoom.textContent = full ? '适应窗口' : '查看原图';
+      zoom.setAttribute('aria-pressed',String(full));
+      canvas.scrollTop = canvas.scrollLeft = 0;
+    }
+    function show(i: number) {
+      current = (i + total) % total;
+      const pic = pictures[current];
+      setZoom(false);
+      image.src = pic.currentSrc || pic.src;
+      image.alt = pic.alt;
+      const note = pic.nextElementSibling;
+      description.textContent = pic.alt + (note?.matches('small') ? ' · ' + note.textContent : '');
+      counter.textContent = (current + 1) + ' / ' + total;
+    }
+    pictures.forEach((pic,i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'expand-photo';
+      button.setAttribute('aria-label','放大查看 · ' + pic.alt);
+      button.setAttribute('aria-haspopup','dialog');
+      pic.replaceWith(button);
+      button.append(pic);
+      button.onclick = () => { show(i); viewer.showModal() };
+    });
+    previous.onclick = () => show(current-1);
+    next.onclick = () => show(current+1);
+    zoom.onclick = () => setZoom(!canvas.classList.contains('actual'));
+    image.onclick = () => zoom.click();
+    viewer.querySelector<HTMLButtonElement>('.dismiss')!.onclick = () => viewer.close();
+    viewer.onclick = e => { if (e.target === viewer || e.target === canvas) viewer.close() };
+    viewer.onkeydown = e => {
+      if (canvas.classList.contains('actual')) return;
+      if (e.key === 'ArrowRight') show(current+1);
+      if (e.key === 'ArrowLeft') show(current-1);
+    };
+    let start: Touch | undefined;
+    canvas.ontouchstart = e => {start = e.touches.length === 1 ? e.touches[0] : undefined};
+    canvas.ontouchend = e => {
+      if (!start || canvas.classList.contains('actual')) return;
+      const delta = e.changedTouches[0].clientX - start.clientX;
+      if (Math.abs(delta) > 52 && Math.abs(delta) > Math.abs(e.changedTouches[0].clientY - start.clientY)*1.5)
+        show(current + (delta < 0 ? 1 : -1));
+      start = undefined;
+    };
+  }
+</script>

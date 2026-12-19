@@ -4,6 +4,7 @@ summary: 把多个汽车品牌的零件目录整理成带图片的 Excel 报表�
 status: 已交付使用
 order: 3
 featured: true
+featuredOrder: 3
 cardSummary: 将多个品牌的零件目录整理为带图 Excel 报表。支持断点续跑和失败重试，已交付 Windows 便携版，供业务人员日常使用。
 previewType: workflow
 category: 自动化

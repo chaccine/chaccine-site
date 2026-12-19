@@ -3,11 +3,17 @@ title: ClassHub 2.0
 summary: 面向大学班级的班务网页，把通知、签到和收材料收到一处，并用 DeepSeek 辅助起草、查询和周报。2026 青岛科技大学人工智能应用创新大赛参赛作品。
 status: 参赛作品
 order: 0
+featured: true
+featuredOrder: 2
+previewType: hub
+cardSummary: 将班级通知拆成签到和材料收集任务，班长核对后统一发布。数据库提供名单，DeepSeek 辅助起草，模型输出校验失败时切换到本地规则。
 category: Web
 tags: [Vue 3, Fastify, SQLite, DeepSeek]
 ---
 
 <link rel="stylesheet" href="/classhub/shots.css">
+
+**验收记录**　最终版本通过 56 项自动化测试。5 项 AI 功能共完成 7 次真实模型调用，均通过当次核验。
 
 ## 背景
 
@@ -58,7 +64,7 @@ tags: [Vue 3, Fastify, SQLite, DeepSeek]
       <div class="viewport"><img src="/classhub/mobile-student.webp" width="600" height="1298" loading="lazy" decoding="async" alt="移动端同学首页，含未读通知、进行中签到和待交任务"></div>
     </div>
   </div>
-  <figcaption>图 5　手机端。左是班长工作台，右是同学首页，能看到未读通知、进行中签到和待交任务。</figcaption>
+  <figcaption>图 5　手机端。班长工作台与同学首页，能看到未读通知、进行中签到和待交任务。</figcaption>
 </figure>
 
 选题、功能取舍和是否发布由我决定。接口契约先写好，前端、后端和文案分头完成，我做联调和验收。

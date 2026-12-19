@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:28px;--mono:Consolas,"SFMono-Regular",monospace;--serif:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;transition:background .48s,color .38s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .24s,color .2s}
 a,button{color:inherit;text-decoration:none;transition:color .2s,background-color .2s,border-color .2s,transform .2s}
 button{font:inherit;border:none;padding:0;cursor:pointer;background:none}
 a:hover,button:hover{color:var(--accent)}
@@ -30,8 +30,8 @@ nav [aria-current]:after{content:"";position:absolute;bottom:20%;height:2px;back
 .social:after{content:"";order:1;height:1.4em;width:1px;background:var(--rule)}
 .social button{order:2}
 [data-light=day] .only-day,[data-light=dusk] .only-dusk,[data-light=night] .only-night{display:block}
-.scenery{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;opacity:0;transition:opacity .65s ease}
-[data-light=day] .day,[data-light=dusk] .dusk,[data-light=night] .night{opacity:1}
+.scenery{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;opacity:0;transition:opacity .25s ease}
+[data-scene=day] .day,[data-scene=dusk] .dusk,[data-scene=night] .night{opacity:1}
 .eyebrow{gap:10px;font:600 14px/1.55 var(--mono);color:var(--accent);letter-spacing:.12em}
 h1{font-size:clamp(38px,4vw,58px);letter-spacing:-.035em}
 .actions{gap:16px;margin-top:30px}
@@ -57,7 +57,12 @@ h3{font-size:clamp(21px,1.6vw,25px)}
 .caption p,.posts p,.skills p{color:var(--soft);font-size:15px;line-height:1.9;margin:12px 0 20px;max-width:43em}
 .tags,.filters{display:flex;gap:9px 14px;flex-wrap:wrap}
 .tags{letter-spacing:0;line-height:1.6}
-.tags span+span:before{content:"/";opacity:.5;margin-right:12px}
+ .tags{gap:6px 8px}
+.tags span{background:color-mix(in srgb,currentColor 8%,transparent);color:var(--soft);border-radius:5px;padding:2px 9px}
+.badge[data-status^="已"]:before,.badge[data-status*="运行"]:before{background:#21885e}
+.badge[data-status="参赛作品"]:before{background:#537aba}
+[data-light=night] .badge[data-status^="已"]:before,[data-light=night] .badge[data-status*="运行"]:before{background:#72d7a8}
+[data-light=night] .badge[data-status="参赛作品"]:before{background:#9fc0ff}
 .filters{margin-bottom:30px;gap:8px}
 .filters button{border:1px solid var(--rule);border-radius:var(--radius);padding:8px 18px;font-size:14px}
 .filters [aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
@@ -114,7 +119,7 @@ dialog p{font-size:15px;color:var(--soft);margin-bottom:18px}
 .item{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-top:1px solid var(--rule);gap:10px;font-weight:600}
 .item small{font:12px var(--mono);color:var(--muted)}
 @media(max-width:900px){
- .project{gap:18px;grid-template-columns:12% 1fr auto auto}
+ .project{gap:18px;grid-template-columns:14% 1fr auto auto}
  .pno span{display:block;margin-top:8px}
  nav{gap:3vw}
 }
@@ -123,9 +128,9 @@ dialog p{font-size:15px;color:var(--soft);margin-bottom:18px}
  .brand svg{width:29px}
  .social:after,.social a span,.social a svg:first-of-type{display:none}
  .social a svg:last-child{display:block}
- .social a{height:42px}
+ .social a{height:42px;width:36px;justify-content:center}
  nav a{font-size:14px}
- .switch{width:30px}
+ .switch{width:36px}
  .switch svg{width:21px}
  .social{gap:12px}
  .wrap{width:89%}
@@ -140,7 +145,7 @@ dialog p{font-size:15px;color:var(--soft);margin-bottom:18px}
  .project svg{align-self:center}
  .pno span{display:inline}
  .tags{font-size:12px;gap:6px}
- .tags span+span:before{margin-right:6px}
+
  .filters{display:grid;grid-template-columns:repeat(3,1fr)}
  .filters button{padding:7px 3px}
  .bio{padding-top:48px;display:block;position:relative}
@@ -163,10 +168,39 @@ dialog p{font-size:15px;color:var(--soft);margin-bottom:18px}
 }
 @media(max-width:590px){
  .brand span{display:none}
- nav{gap:5vw}
- .social{gap:9px}
+ nav{gap:min(4vw,21px)}
+ .social{gap:0}
 }
-@media(max-width:365px){nav{gap:3vw}.btn{padding-inline:15px}}
+@media(max-width:365px){nav{gap:2.3vw}.btn{padding-inline:15px}}
+/* Navigation keeps its native current-page marker when :has is unavailable. */
+@supports selector(nav:has(a)) {
+  header nav{position:relative;--slot:0}
+  header nav a{justify-content:center;min-width:2.15em}
+  header nav [aria-current]:after{display:none}
+  header nav:has(a:nth-child(2)[aria-current]){--slot:1}
+  header nav:has(a:nth-child(3)[aria-current]){--slot:2}
+  header nav:has(a:nth-child(4)[aria-current]){--slot:3}
+  header nav:has([aria-current]):after{
+    content:"";position:absolute;left:0;bottom:20%;height:2px;width:25%;background:var(--active);
+    transform:translateX(calc(var(--slot)*100%)) scaleX(.58);transition:transform .19s ease;pointer-events:none
+  }
+  header nav{gap:0;display:grid;grid-template-columns:repeat(4,1fr);width:clamp(300px,28vw,475px)}
+  @media(max-width:760px){header nav{width:clamp(148px,47vw,248px);margin-left:-16px}}
+  @media(hover:hover){
+    header nav:has(a:first-child:hover){--slot:0}
+    header nav:has(a:nth-child(2):hover){--slot:1}
+    header nav:has(a:nth-child(3):hover){--slot:2}
+    header nav:has(a:nth-child(4):hover){--slot:3}
+  }
+}
+.project>svg,.posts a>svg,.btn>svg{transition:transform .18s ease}
+@media(hover:hover) {
+ .project:hover>svg,.btn:hover>svg{transform:translate(2px,-2px)}
+ .posts a:hover>svg{transform:translateX(3px)}
+ .posts a:hover{background:var(--hover)}
+ .filters button:not([aria-pressed=true]):hover{border-color:currentColor;transform:translateY(-1px)}
+}
+.btn:active,.filters button:active,.switch:active,.top:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}

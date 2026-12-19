@@ -26,7 +26,28 @@ const screens = [
       </div>
     </div>
     <div class="room" role="group" aria-label="探索工作室">
-      {modes.map(([mode]) => <img class={'scenery '+mode} src={'/studio-'+mode+'.webp'} width="1672" height="941" alt="" fetchpriority={mode==='day'?'high':'auto'}/>)}
+      {modes.map(([mode]) => <img class={'scenery '+mode} data-src={'/studio-'+mode+'.webp'} width="1672" height="941" alt=""/>)}
+      <script is:inline>
+        // Fetch only the selected room. Keep the previous illustration until the next one is ready.
+        (() => {
+          const root = document.documentElement;
+          const room = document.currentScript.parentElement;
+          function selectRoom() {
+            const mode = root.dataset.light;
+            const photo = room.querySelector('.scenery.' + mode);
+            if (!photo.src) {
+              photo.onload = () => { if (root.dataset.light === mode) room.dataset.scene = mode };
+              photo.onerror = () => { photo.removeAttribute('src') };
+              photo.fetchPriority = 'high';
+              photo.src = photo.dataset.src;
+            }
+            if (!room.dataset.scene || photo.naturalWidth) room.dataset.scene = mode;
+          }
+          selectRoom();
+          new MutationObserver(selectRoom).observe(root, {attributes:true, attributeFilter:['data-light']});
+        })();
+      </script>
+      <noscript><img class="scenery" style="opacity:1" src="/studio-day.webp" alt="" width="1672" height="941"/></noscript>
       {screens.map(s => <button class={'spot '+s.id} aria-label={s.name+' · '+s.title} aria-haspopup="dialog" data-open={s.id}>
         <span class="dot"></span><span class="tip">{s.name} · {s.title}</span>
       </button>)}

@@ -4,6 +4,7 @@ summary: 独立完成控制板设计与焊接、C51 固件和 Android 控制端�
 status: 已完成
 order: 1
 featured: true
+featuredOrder: 1
 cardSummary: 独立完成控制板设计与焊接、C51 固件和 Android 遥控开发。针对直行跑偏，前进和倒车可分别校准左右轮，参数通过蓝牙写入并读回核对。
 previewType: car
 category: 硬件
@@ -55,7 +56,7 @@ tags: [PCB 设计, C51, PWM, UART, Android]
     <img src="/school-practice/board-front.jpg" width="608" height="816" loading="lazy" alt="控制板正面，顶部为四位数码管，右侧为一列 LED，下方是按键" />
     <img src="/school-practice/board-back.jpg" width="651" height="832" loading="lazy" style="height:100%;object-fit:cover" alt="控制板背面的走线和手工焊点" />
   </div>
-  <figcaption style="font-size:0.875em;margin-top:0.5em">图 3　控制板焊接实物 · 左为元件面，右为焊接面，拍摄时尚未装入主控与电机驱动芯片。</figcaption>
+  <figcaption style="font-size:0.875em;margin-top:0.5em">图 3　控制板焊接实物 · 元件面与焊接面，拍摄时尚未装入主控与电机驱动芯片。</figcaption>
 </figure>
 
 ## Android 控制端

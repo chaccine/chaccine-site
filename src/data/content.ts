@@ -4,6 +4,7 @@
 type MdModule = {
   frontmatter: Record<string, any>;
   Content: any;
+  getHeadings: () => {depth:number; slug:string; text:string}[];
   file: string;
 };
 
@@ -15,12 +16,12 @@ const projectModules = import.meta.glob<MdModule>('../content/projects/*.md', { 
 const blogModules = import.meta.glob<MdModule>('../content/blog/*.md', { eager: true });
 
 export const projects = Object.values(projectModules)
-  .map((m) => ({ slug: slugOf(m.file), ...m.frontmatter, Content: m.Content }))
+  .map((m) => ({ slug: slugOf(m.file), ...m.frontmatter, Content: m.Content, headings:m.getHeadings() }))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export const posts = Object.values(blogModules)
   .map((m) => ({
-    slug: slugOf(m.file), ...m.frontmatter, Content: m.Content,
+    slug: slugOf(m.file), ...m.frontmatter, Content: m.Content, headings:m.getHeadings(),
     date: new Date(m.frontmatter.date).toISOString().slice(0, 10),
   }))
   .sort((a, b) => b.date.localeCompare(a.date));

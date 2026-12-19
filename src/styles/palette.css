@@ -1,4 +1,4 @@
-html{--bg:#f8f1e8;--ink:#073d26;--button:#105836;--buttontext:#fffaf1;--accent:#ce5206;--soft:#344d3c;--muted:#526854;--hover:#3467480b;--rule:#17472e3d;--radius:10px;--nav:clamp(16px,1.55vw,30px);--active:#ef6815}
+html{--bg:#f8f1e8;--ink:#073d26;--button:#105836;--buttontext:#fffaf1;--accent:#ad4405;--soft:#344d3c;--muted:#526854;--hover:#3467480b;--rule:#17472e3d;--radius:10px;--nav:clamp(16px,1.55vw,30px);--active:#ef6815}
 [data-light=dusk]{--bg:#f6ceb3;--ink:#4b241b;--button:#713522;--accent:#9a3108;--soft:#5b3527;--muted:#713f31;--rule:#4c0d0b3d;--hover:#843e1708}
 [data-light=night]{color-scheme:dark;--bg:#02151e;--ink:#fff0d4;--button:#ffc789;--buttontext:#251604;--accent:#ffae61;--active:#ffae61;--soft:#e1d8c8;--muted:#bdb5a9;--rule:#ffdaa934;--hover:#f7f1df0a}
 .brand{font-size:clamp(21px,2.32vw,46px);font-weight:850;letter-spacing:-.04em}

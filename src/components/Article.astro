@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import Reader from './Reader.astro';
 const { entry, next, blog = false } = Astro.props;
 const section = blog ? '/blog/' : '/projects/';
 const { Content } = entry;
+const sections = entry.headings.filter((h:{depth:number}) => h.depth === 2);
 ---
 <Base title={entry.title} description={entry.summary}>
   <div class="wrap reading">
@@ -18,6 +20,10 @@ const { Content } = entry;
         {entry.cover && <figure><img src={entry.cover} alt="" width="192" height="98"/><figcaption>项目主题插画</figcaption></figure>}
       </div>
       <p class="abstract">{entry.summary}</p>
+      {sections.length >= 4 && <details class="outline">
+        <summary>文章目录 <small>{sections.length} 节</small></summary>
+        <ol>{sections.map((h:{slug:string;text:string}) => <li><a href={'#'+h.slug}>{h.text}</a></li>)}</ol>
+      </details>}
       <div class="prose"><Content /></div>
     </article>
     <div class="article-foot">
@@ -25,4 +31,5 @@ const { Content } = entry;
       {next && <a href={section + next.slug + '/'}>{next.title}<Icon name="arrow" size={18}/></a>}
     </div>
   </div>
+  <Reader />
 </Base>
